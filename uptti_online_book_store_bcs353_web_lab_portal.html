@@ -1,0 +1,2731 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UTTAR PRADESH TEXTILE TECHNOLOGY INSTITUTE, KANPUR | BCS353 Web Designing Lab &amp; Book Store</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter, Merriweather & Fira Code for Experiment 8 Font Demonstrations -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Merriweather:ital,wght@0,400;0,700;1,400&family=Fira+Code:wght@400;600&display=swap" rel="stylesheet">
+
+  <style>
+    /* =====================================================================
+       CUSTOM CSS: COLORFUL THEME, 3-FRAME STRUCTURE & LAB EXPERIMENTS 8 & 9
+       ===================================================================== */
+    :root {
+      --uptti-indigo: #1e1b4b;
+      --uptti-crimson: #be123c;
+      --uptti-gold: #f59e0b;
+      --frame-border: #1e293b;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(135deg, #090d1f 0%, #17153b 35%, #1e1b4b 70%, #0f172a 100%);
+      color: #0f172a;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+    }
+
+    /* Full-Viewport Interactive Neural Network & Light Bubble Canvas */
+    #neural-bubble-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 35;
+      pointer-events: none;
+    }
+
+    /* Main Content Layer */
+    .app-foreground {
+      position: relative;
+      z-index: 10;
+    }
+
+    /* Classic 3-Frame Academic Borders (Honoring Experiment 1 Frameset Structure) */
+    .frame-container {
+      border: 3px solid #312e81;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.55), 0 0 30px rgba(99, 102, 241, 0.25);
+    }
+
+    .top-frame-header {
+      border-bottom: 3px solid #1e1b4b;
+      background: linear-gradient(120deg, #1e1b4b 0%, #312e81 32%, #831843 68%, #b45309 100%);
+    }
+
+    .top-frame-nav {
+      border-bottom: 3px solid #1e1b4b;
+      background: linear-gradient(90deg, #fde68a 0%, #fed7aa 50%, #fbcfe8 100%);
+    }
+
+    .top-nav-cell {
+      border-right: 2px solid #1e293b;
+      transition: all 0.2s ease;
+    }
+
+    .top-nav-cell:last-child {
+      border-right: none;
+    }
+
+    .top-nav-cell:hover, .top-nav-cell.active-nav {
+      background: linear-gradient(135deg, #ec4899 0%, #f59e0b 100%);
+      color: #ffffff;
+      text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+    }
+
+    .left-frame {
+      border-right: 3px solid #1e293b;
+      background: linear-gradient(180deg, #f8fafc 0%, #eef2ff 100%);
+    }
+
+    /* Page Section Divider Badge */
+    .page-section-wrapper {
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      border: 2px solid rgba(129, 140, 248, 0.45);
+      box-shadow: 0 20px 45px -15px rgba(15, 23, 42, 0.55);
+    }
+
+    /* Classic HTML Table Styling for Experiment 3 & 4 */
+    .lab-table {
+      width: 100%;
+      border-collapse: collapse;
+      border: 2px solid #1e1b4b;
+    }
+
+    .lab-table th {
+      background: linear-gradient(90deg, #1e1b4b 0%, #3730a3 55%, #831843 100%);
+      color: #ffffff;
+      border: 1.5px solid #1e1b4b;
+      padding: 11px 14px;
+      text-align: left;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .lab-table td {
+      border: 1.5px solid #cbd5e1;
+      padding: 12px 14px;
+      vertical-align: middle;
+    }
+
+    .lab-table tr:nth-child(even) {
+      background-color: #f8fafc;
+    }
+
+    .lab-table tr:hover {
+      background-color: #eef2ff;
+    }
+
+    /* =====================================================================
+       EXPERIMENT 8 & 9: CSS FONT SELECTORS, BACKGROUND-REPEAT & LINK STATES
+       ===================================================================== */
+    .exp8-serif-title {
+      font-family: 'Merriweather', Georgia, serif;
+      color: #1e1b4b;
+      letter-spacing: 0.4px;
+    }
+
+    .exp8-mono-code {
+      font-family: 'Fira Code', monospace;
+      background-color: #0f172a;
+      color: #38bdf8;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 0.82rem;
+    }
+
+    /* SVG Data-URI colorful textile weave pattern used as CSS background-image */
+    .exp9-bg-playground {
+      background-color: #fdf2f8;
+      background-image: url("data:image/svg+xml,%3Csvg width='56' height='56' viewBox='0 0 56 56' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23db2777' fill-opacity='0.24'%3E%3Cpath d='M34 32v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-28V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 32v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+      background-repeat: repeat;
+      border: 2px dashed #db2777;
+      transition: all 0.25s ease;
+    }
+
+    /* Experiment 9: Explicit Anchor Pseudo-Classes (a:link, a:visited, a:hover, a:active) */
+    a.exp9-demo-link:link {
+      color: #1d4ed8;
+      background-color: #dbeafe;
+      padding: 8px 16px;
+      border-radius: 8px;
+      text-decoration: underline;
+      font-weight: 700;
+      border: 1.5px solid #60a5fa;
+      display: inline-block;
+      transition: all 0.15s ease;
+    }
+
+    a.exp9-demo-link:visited {
+      color: #6d28d9;
+      background-color: #ede9fe;
+      border-color: #a78bfa;
+    }
+
+    a.exp9-demo-link:hover {
+      color: #ffffff;
+      background: linear-gradient(135deg, #db2777 0%, #f59e0b 100%);
+      border-color: #be185d;
+      text-decoration: none;
+      transform: translateY(-2px);
+    }
+
+    a.exp9-demo-link:active {
+      color: #fef08a;
+      background-color: #1e1b4b;
+      transform: scale(0.96);
+    }
+
+    .fade-in-panel {
+      animation: fadeIn 0.22s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* =====================================================================
+       LIGHT MODE & DARK MODE THEME OVERRIDES
+       ===================================================================== */
+    body.theme-light {
+      background: linear-gradient(135deg, #e0e7ff 0%, #fce7f3 45%, #fef3c7 100%);
+      color: #0f172a;
+    }
+
+    body.theme-dark {
+      background: linear-gradient(135deg, #050816 0%, #0f172a 50%, #17153b 100%);
+      color: #f1f5f9;
+    }
+
+    body.theme-dark .frame-container,
+    body.theme-dark .page-section-wrapper {
+      background: rgba(15, 23, 42, 0.96);
+      border-color: rgba(129, 140, 248, 0.45);
+      color: #f1f5f9;
+    }
+
+    body.theme-dark #right-frame-content,
+    body.theme-dark .left-frame {
+      background: #0f172a;
+      color: #f1f5f9;
+    }
+
+    body.theme-dark .bg-white {
+      background-color: #1e293b !important;
+      color: #f1f5f9 !important;
+    }
+
+    body.theme-dark .bg-slate-50,
+    body.theme-dark .bg-indigo-50,
+    body.theme-dark .bg-indigo-50\/50,
+    body.theme-dark .bg-indigo-50\/70,
+    body.theme-dark .bg-amber-50,
+    body.theme-dark .bg-amber-50\/70,
+    body.theme-dark .bg-emerald-50 {
+      background-color: #162033 !important;
+      color: #e2e8f0 !important;
+      border-color: #334155 !important;
+    }
+
+    body.theme-dark .text-indigo-950,
+    body.theme-dark .text-slate-950,
+    body.theme-dark .text-slate-900,
+    body.theme-dark .text-slate-800,
+    body.theme-dark .text-blue-950,
+    body.theme-dark .text-emerald-950,
+    body.theme-dark .text-pink-900 {
+      color: #f8fafc !important;
+    }
+
+    body.theme-dark .text-slate-700,
+    body.theme-dark .text-slate-600 {
+      color: #cbd5e1 !important;
+    }
+
+    body.theme-dark .lab-table td {
+      border-color: #334155;
+      color: #e2e8f0;
+    }
+
+    body.theme-dark .lab-table tr:nth-child(even) {
+      background-color: #162033;
+    }
+
+    body.theme-dark .lab-table tr:hover {
+      background-color: #1e293b;
+    }
+
+    body.theme-dark input,
+    body.theme-dark select,
+    body.theme-dark textarea {
+      background-color: #0f172a !important;
+      color: #f8fafc !important;
+      border-color: #475569 !important;
+    }
+
+    @media print {
+      body * { visibility: hidden; }
+      #receipt-modal, #receipt-modal * { visibility: visible; }
+      #receipt-modal { position: absolute; left: 0; top: 0; width: 100%; background: white; }
+    }
+  </style>
+</head>
+<body class="p-2 sm:p-4 md:p-5">
+
+  <!-- Full-Viewport Interactive Neural Network & Light Bubble Cursor Canvas -->
+  <canvas id="neural-bubble-canvas"></canvas>
+
+  <!-- Toast Notification Banner -->
+  <div id="toast-box" class="fixed bottom-5 right-5 z-50 hidden max-w-sm bg-slate-950 text-white px-4 py-3 rounded-xl shadow-2xl border-2 border-amber-400 flex items-center gap-3">
+    <span id="toast-icon" class="text-amber-400 text-xl">✓</span>
+    <div id="toast-message" class="text-sm font-medium">Action completed</div>
+  </div>
+
+  <!-- Floating Quick Page-Jump Pill Bar (Scroll across all 4 pages smoothly) -->
+  <div class="fixed bottom-4 left-4 z-40 hidden md:flex items-center gap-1.5 bg-slate-950/90 backdrop-blur-md text-white px-3 py-2 rounded-full border border-indigo-400/50 shadow-2xl text-xs font-bold">
+    <span class="text-amber-400 mr-1">Pages:</span>
+    <a href="#page-1-frames" class="px-2.5 py-1 rounded-full hover:bg-indigo-600 transition">1. 3-Frame Store</a>
+    <a href="#page-2-catalogue-cart" class="px-2.5 py-1 rounded-full hover:bg-pink-600 transition">2. Catalogue &amp; Cart</a>
+    <a href="#page-3-auth-validation" class="px-2.5 py-1 rounded-full hover:bg-emerald-600 transition">3. Login &amp; RegEx</a>
+    <a href="#page-4-cse-csslab" class="px-2.5 py-1 rounded-full hover:bg-amber-600 transition">4. CSE Dept &amp; CSS</a>
+  </div>
+
+  <!-- =========================================================================
+       FOREGROUND CONTAINER (4 SCROLLABLE ACADEMIC PAGES)
+       ========================================================================= -->
+  <div class="app-foreground max-w-[1440px] mx-auto space-y-10 pb-14">
+
+    <!-- =======================================================================
+         PAGE 1: TOP FRAME, 3-FRAME ACADEMIC WORKSPACE (EXPERIMENT 1)
+         ======================================================================= -->
+    <section id="page-1-frames" class="frame-container rounded-2xl overflow-hidden">
+      <!-- TOP FRAME: Official UPTTI Kanpur Gear Emblem, Title, Search & Nav Bar -->
+      <header>
+        <div class="top-frame-header text-white p-4 sm:p-5 flex flex-col xl:flex-row items-center justify-between gap-4">
+          <!-- Left: Official UPTTI Kanpur Circular Gear-Wheel & Yarn Cone Emblem -->
+          <div class="flex flex-col sm:flex-row items-center gap-4 text-center sm:text-left">
+            <div class="relative group shrink-0">
+              <div id="uptti-logo-wrapper" class="bg-white rounded-full shadow-2xl border-2 border-amber-400 w-24 h-24 sm:w-28 sm:h-28 flex items-center justify-center overflow-hidden">
+                <!-- Primary Official Logo Loader directly from uptti.ac.in & local GitHub repo asset -->
+                <img id="uptti-official-img"
+                     src="https://www.uptti.ac.in/images/logo.png"
+                     data-fallbacks="./uptti-logo.png,https://uptti.ac.in/images/logo.png,https://www.uptti.ac.in/img/logo.png,https://www.uptti.ac.in/assets/img/logo.png,https://www.uptti.ac.in/assets/images/logo.png"
+                     alt="UPTTI Kanpur Circular Logo"
+                     onerror="handleOfficialLogoFallback(this)"
+                     class="w-full h-full object-cover rounded-full bg-white" />
+
+                <!-- Clean Circular UPTTI Kanpur Emblem Only -->
+                <svg id="uptti-official-svg" viewBox="0 0 240 240" class="w-full h-full rounded-full hidden" xmlns="http://www.w3.org/2000/svg" aria-label="UPTTI Kanpur Circular Seal">
+                  <defs>
+                    <path id="topArcPath" d="M 28,120 A 92,92 0 1,1 212,120" />
+                    <path id="bottomArcPath" d="M 30,120 A 90,90 0 0,0 210,120" />
+                    <clipPath id="yarnConeClip">
+                      <polygon points="103,64 137,64 148,153 92,153" />
+                    </clipPath>
+                    <clipPath id="outerCircleClip">
+                      <circle cx="120" cy="120" r="120" />
+                    </clipPath>
+                  </defs>
+
+                  <g clip-path="url(#outerCircleClip)">
+                    <circle cx="120" cy="120" r="120" fill="#ffffff" />
+
+                    <!-- Clean Circular Crimson-Red Ring Band -->
+                    <circle cx="120" cy="120" r="93" fill="none" stroke="#c8232c" stroke-width="34" />
+                    <circle cx="120" cy="120" r="76" fill="#ffffff" stroke="#181c47" stroke-width="2.5" />
+
+                    <!-- Curved White Institutional Text Inside Circle -->
+                    <text font-size="11.6" font-weight="900" fill="#ffffff" letter-spacing="0.5" dominant-baseline="central">
+                      <textPath href="#topArcPath" startOffset="50%" text-anchor="middle">
+                        UTTAR PRADESH TEXTILE TECHNOLOGY INSTITUTE
+                      </textPath>
+                    </text>
+                    <text font-size="13" font-weight="900" fill="#ffffff" letter-spacing="2.4" dominant-baseline="central">
+                      <textPath href="#bottomArcPath" startOffset="50%" text-anchor="middle">
+                        KANPUR
+                      </textPath>
+                    </text>
+
+                    <!-- Inner Open Academic Book -->
+                    <path d="M 62,93 Q 91,84 120,95 Q 149,84 178,93 L 178,146 Q 149,136 120,146 Q 91,136 62,146 Z"
+                          fill="#ffffff" stroke="#181c47" stroke-width="4" stroke-linejoin="round" />
+                    <path d="M 67,146 L 120,153 L 173,146" fill="none" stroke="#181c47" stroke-width="2.8" />
+                    <path d="M 71,102 Q 94,95 109,102 M 169,102 Q 146,95 131,102" fill="none" stroke="#181c47" stroke-width="2.2" />
+
+                    <!-- Central Navy-Blue Criss-Cross Textile Yarn Bobbin / Cone -->
+                    <rect x="106" y="53" width="28" height="11" rx="1.5" fill="#ffffff" stroke="#181c47" stroke-width="3.6" />
+                    <polygon points="103,64 137,64 148,153 92,153" fill="#ffffff" stroke="#181c47" stroke-width="4" stroke-linejoin="round" />
+
+                    <g clip-path="url(#yarnConeClip)" stroke="#181c47" stroke-width="2.6">
+                      <line x1="85" y1="62" x2="155" y2="104" />
+                      <line x1="85" y1="76" x2="155" y2="118" />
+                      <line x1="85" y1="90" x2="155" y2="132" />
+                      <line x1="85" y1="104" x2="155" y2="146" />
+                      <line x1="85" y1="118" x2="155" y2="160" />
+                      <line x1="85" y1="132" x2="155" y2="174" />
+                      <line x1="155" y1="62" x2="85" y2="104" />
+                      <line x1="155" y1="76" x2="85" y2="118" />
+                      <line x1="155" y1="90" x2="85" y2="132" />
+                      <line x1="155" y1="104" x2="85" y2="146" />
+                      <line x1="155" y1="118" x2="85" y2="160" />
+                      <line x1="155" y1="132" x2="85" y2="174" />
+                    </g>
+
+                    <!-- Founding Year 1914 -->
+                    <text x="120" y="172" text-anchor="middle" font-size="16.5" font-weight="900" fill="#181c47" letter-spacing="1.2">
+                      1914
+                    </text>
+
+                    <circle cx="120" cy="120" r="118.5" fill="none" stroke="#181c47" stroke-width="3" />
+                  </g>
+                </svg>
+              </div>
+              <!-- Custom Logo Upload Button (Saves permanently to localStorage) -->
+              <label title="Upload logo.png from uptti.ac.in (Saved permanently)" class="absolute -bottom-1.5 left-1/2 -translate-x-1/2 bg-gradient-to-r from-amber-400 to-pink-500 hover:brightness-110 text-slate-950 text-[10px] font-extrabold px-2.5 py-0.5 rounded-full shadow cursor-pointer border border-white whitespace-nowrap">
+                📷 Upload Logo
+                <input type="file" accept="image/*" onchange="handleCustomLogoUpload(event)" class="hidden" />
+              </label>
+            </div>
+
+            <div>
+              <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2 mb-1">
+                <span class="bg-gradient-to-r from-amber-400 to-yellow-300 text-slate-950 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full uppercase tracking-wider shadow">
+                  Est. 1914 • Affiliated to AKTU, Lucknow &amp; AICTE Approved
+                </span>
+                <span class="bg-pink-600 text-white text-[11px] font-bold px-2.5 py-0.5 rounded-full border border-pink-300">
+                  BCS353 Web Designing Workshop • Sem-III
+                </span>
+              </div>
+              <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2">
+                <h1 id="college-main-title" class="text-lg sm:text-2xl lg:text-[26px] font-black tracking-tight leading-snug drop-shadow">
+                  Uttar Pradesh Textile Technology Institute, Kanpur
+                </h1>
+                <button onclick="toggleInlineTitleEdit()" title="Edit College Name" class="bg-white/15 hover:bg-white/25 text-amber-300 text-xs font-bold px-2 py-0.5 rounded-lg border border-amber-300/40 cursor-pointer">
+                  ✏️ Edit
+                </button>
+              </div>
+              <p class="text-amber-200 text-xs sm:text-sm font-medium">
+                Department of Computer Science &amp; Engineering • Official Portal: <a href="https://uptti.ac.in" target="_blank" rel="noopener noreferrer" class="underline hover:text-white">uptti.ac.in</a> • Parwati Bagla Road, Kanpur - 208001
+              </p>
+            </div>
+          </div>
+
+          <!-- Right: Global Search, Currency Toggle, Neural FX Toggle & Session Status -->
+          <div class="w-full xl:w-auto flex flex-col gap-2.5">
+            <!-- Global Instant Search Bar -->
+            <div class="flex items-center bg-white rounded-xl overflow-hidden border-2 border-amber-400 shadow-lg">
+              <span class="pl-3 text-indigo-700 text-sm">🔍</span>
+              <input type="text" id="global-search-input" oninput="handleGlobalSearch(this.value)"
+                placeholder="Search 32+ books by Title, Author, ISBN, Branch..."
+                class="w-full xl:w-72 px-2.5 py-2 text-xs sm:text-sm text-slate-900 focus:outline-none" />
+              <button onclick="clearGlobalSearch()" id="clear-search-btn" class="hidden px-2.5 text-xs font-bold text-slate-500 hover:text-red-600">✕</button>
+            </div>
+
+            <!-- Currency Toggle, Neural FX Toggle, Inbox & User Badge -->
+            <div class="flex flex-wrap items-center justify-between xl:justify-end gap-2 text-xs">
+              <button onclick="toggleThemeMode()" id="theme-toggle-btn" class="bg-slate-950/90 hover:bg-slate-900 border border-amber-400 text-amber-300 px-2.5 py-1 rounded-lg font-extrabold cursor-pointer shadow">
+                🌙 Dark Mode
+              </button>
+
+              <button onclick="toggleNeuralFX()" id="fx-toggle-btn" class="bg-indigo-950/90 hover:bg-indigo-900 border border-cyan-400 text-cyan-300 px-2.5 py-1 rounded-lg font-extrabold cursor-pointer shadow">
+                ✨ Neural FX: ON
+              </button>
+
+              <div class="inline-flex rounded-lg overflow-hidden border border-amber-400/80 bg-slate-950/70">
+                <button onclick="setCurrency('USD')" id="curr-USD" class="px-2.5 py-1 font-bold bg-amber-400 text-slate-950 cursor-pointer">$ USD</button>
+                <button onclick="setCurrency('INR')" id="curr-INR" class="px-2.5 py-1 font-bold text-white hover:bg-white/10 cursor-pointer">₹ INR</button>
+              </div>
+
+              <button onclick="scrollToSection('page-3-auth-validation')" class="bg-pink-950/80 hover:bg-pink-900 border border-pink-400 px-2.5 py-1 rounded-lg font-bold text-pink-200 flex items-center gap-1 cursor-pointer">
+                <span>📧</span> Inbox (<span id="email-log-badge">0</span>)
+              </button>
+
+              <div id="user-session-badge" class="bg-slate-950/80 border border-amber-400/60 rounded-lg px-2.5 py-1 text-slate-200">
+                Guest • <span class="underline cursor-pointer text-amber-300 font-bold" onclick="navigateTo('login')">Login</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Top Frame Navigation Links (Experiment 1 Top Frame Links + Smooth Page Jump) -->
+        <nav class="top-frame-nav grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 text-center font-extrabold text-xs sm:text-sm text-slate-950">
+          <button onclick="navigateTo('home')" id="nav-home" class="top-nav-cell active-nav py-3 px-2 cursor-pointer flex items-center justify-center gap-1.5">
+            <span>🏠</span> Home
+          </button>
+          <button onclick="navigateTo('login')" id="nav-login" class="top-nav-cell py-3 px-2 cursor-pointer flex items-center justify-center gap-1.5">
+            <span>🔐</span> Login
+          </button>
+          <button onclick="navigateTo('registration')" id="nav-registration" class="top-nav-cell py-3 px-2 cursor-pointer flex items-center justify-center gap-1.5">
+            <span>📝</span> Registration
+          </button>
+          <button onclick="navigateTo('catalogue')" id="nav-catalogue" class="top-nav-cell py-3 px-2 cursor-pointer flex items-center justify-center gap-1.5">
+            <span>📚</span> Catalogue (32)
+          </button>
+          <button onclick="navigateTo('cart')" id="nav-cart" class="top-nav-cell py-3 px-2 cursor-pointer flex items-center justify-center gap-1.5">
+            <span>🛒</span> Cart
+            <span id="cart-badge" class="bg-indigo-950 text-amber-300 text-xs font-extrabold px-2 py-0.5 rounded-full">3</span>
+          </button>
+          <button onclick="scrollToSection('page-4-cse-csslab')" id="nav-csedept" class="top-nav-cell py-3 px-2 cursor-pointer flex items-center justify-center gap-1.5">
+            <span>🎓</span> CSE Dept &amp; CSS
+          </button>
+          <button onclick="openGitHubModal()" id="nav-github" class="top-nav-cell py-3 px-2 cursor-pointer flex items-center justify-center gap-1.5 bg-slate-900 text-amber-300 hover:bg-slate-800">
+            <span>🐙</span> GitHub README
+          </button>
+        </nav>
+      </header>
+
+      <!-- LOWER FRAMESET: LEFT FRAME (25%) & RIGHT FRAME (75%) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 min-h-[600px]">
+        <!-- LEFT FRAME: Department Links & Filters -->
+        <aside class="lg:col-span-3 left-frame p-4 flex flex-col justify-between gap-5">
+          <div class="space-y-4">
+            <div>
+              <div class="bg-gradient-to-r from-indigo-950 to-pink-900 text-white text-xs font-extrabold uppercase tracking-wider px-3 py-2 rounded-lg mb-2.5 flex items-center justify-between shadow">
+                <span>Departments (Left Frame)</span>
+                <span class="text-amber-300">f32</span>
+              </div>
+
+              <ul class="space-y-1.5 font-semibold text-xs sm:text-sm" id="dept-nav-list">
+                <!-- Populated dynamically -->
+              </ul>
+            </div>
+
+            <!-- Quick 4-Page Scroll Navigator -->
+            <div class="p-3.5 bg-white border-2 border-indigo-200 rounded-xl shadow-sm space-y-2">
+              <h3 class="text-xs font-extrabold uppercase text-indigo-950 tracking-wide border-b border-indigo-100 pb-1.5">
+                🧭 4-Page Scroll Sections
+              </h3>
+              <a href="#page-1-frames" class="block text-xs font-bold text-indigo-800 hover:text-pink-600">Page 1: 3-Frame Storefront &amp; Info</a>
+              <a href="#page-2-catalogue-cart" class="block text-xs font-bold text-indigo-800 hover:text-pink-600">Page 2: Full Catalogue &amp; Cart (Exp 3–4)</a>
+              <a href="#page-3-auth-validation" class="block text-xs font-bold text-indigo-800 hover:text-pink-600">Page 3: Login Email Alert &amp; RegEx (Exp 2,5–7)</a>
+              <a href="#page-4-cse-csslab" class="block text-xs font-bold text-indigo-800 hover:text-pink-600">Page 4: UPTTI CSE PEO/PO &amp; CSS (Exp 8–10)</a>
+            </div>
+
+            <!-- Interactive Cursor Effect Legend -->
+            <div class="p-3.5 bg-gradient-to-br from-indigo-950 to-purple-950 text-white rounded-xl border border-cyan-400/40 shadow">
+              <h3 class="text-xs font-extrabold text-cyan-300 uppercase mb-1">✨ Interactive Neural Canvas</h3>
+              <p class="text-[11px] text-slate-200 leading-relaxed">
+                Move your cursor anywhere on the page to spawn glowing multi-color light bubbles and connect live neural network synapses!
+              </p>
+            </div>
+          </div>
+
+          <div class="pt-3 border-t border-indigo-200 text-[11px] text-slate-600">
+            <p class="font-extrabold text-indigo-950">UPTTI Kanpur • Dept. of CSE</p>
+            <p>Session: 2025-26 • Subject: BCS353</p>
+          </div>
+        </aside>
+
+        <!-- RIGHT FRAME: Dynamic Main Content Viewport (Experiment 1 Right Frame) -->
+        <main id="right-frame-content" class="lg:col-span-9 p-4 sm:p-6 md:p-7 bg-white overflow-x-auto">
+          <!-- Dynamically rendered view -->
+        </main>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         PAGE 2: COMPLETE 32-BOOK CATALOGUE & LIVE SHOPPING CART (EXPERIMENTS 3 & 4)
+         ======================================================================= -->
+      <!-- Page 2 Header & Controls -->
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b-2 border-indigo-100 pb-5">
+        <div>
+          <span class="inline-block bg-gradient-to-r from-pink-600 to-amber-500 text-white text-xs font-extrabold px-3 py-1 rounded-full uppercase tracking-wider mb-1.5">
+            Page 2 • Experiments 3 &amp; 4 • Amazon &amp; Flipkart Price Comparison
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-black text-indigo-950">
+            Standard International Textbooks &amp; O'Reilly AI Series (Amazon + Flipkart)
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1">
+            Compare live Amazon &amp; Flipkart ratings and prices across 32 globally recognized standard textbooks (including O'Reilly AI &amp; ML editions) and click to buy directly on Amazon or Flipkart.
+          </p>
+        </div>
+
+        <!-- Filter & Sort Controls -->
+        <div class="flex flex-wrap items-center gap-2.5">
+          <select id="page2-branch-filter" onchange="setPage2Branch(this.value)" class="px-3 py-2 text-xs font-bold border-2 border-indigo-200 rounded-xl bg-indigo-50 text-indigo-950">
+            <option value="ALL">All Departments (32 Standard Books)</option>
+            <option value="CSE">CSE &amp; O'Reilly AI Series (11)</option>
+            <option value="ECE">ECE — Electronics (5)</option>
+            <option value="EEE">EEE — Electrical (4)</option>
+            <option value="CIVIL">CIVIL — Civil Engg (4)</option>
+            <option value="TT">TT — Textile Technology (5)</option>
+            <option value="ME">ME — Mechanical &amp; Applied Sci (3)</option>
+          </select>
+
+          <select id="sort-select" onchange="handleSortChange(this.value)" class="px-3 py-2 text-xs font-bold border-2 border-indigo-200 rounded-xl bg-white text-slate-800">
+            <option value="featured">Sort: Standard &amp; O'Reilly AI First</option>
+            <option value="price-asc">Lowest Store Price: Low to High</option>
+            <option value="price-desc">Lowest Store Price: High to Low</option>
+            <option value="rating-desc">Highest Combined Store Rating</option>
+          </select>
+
+          <label class="inline-flex items-center gap-1.5 text-xs font-bold bg-emerald-50 border border-emerald-200 text-emerald-900 px-3 py-2 rounded-xl cursor-pointer">
+            <input type="checkbox" id="in-stock-only" onchange="handleStockFilter(this.checked)" class="accent-emerald-700">
+            In-Stock Only
+          </label>
+        </div>
+      </div>
+
+      <!-- Full Catalogue Table (Experiment 3) -->
+      <div id="page2-catalogue-container" class="overflow-x-auto">
+        <!-- Populated dynamically -->
+      </div>
+
+      <!-- Live Cart Section (Experiment 4) -->
+      <div id="page2-cart-container" class="pt-4 border-t-2 border-dashed border-indigo-200">
+        <!-- Populated dynamically -->
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         PAGE 3: LOGIN WITH EMAIL SECURITY ALERT + REGISTRATION WITH JS REGEX
+         (EXPERIMENTS 2, 5, 6 & 7)
+         ======================================================================= -->
+    <section id="page-3-auth-validation" class="page-section-wrapper rounded-2xl p-5 sm:p-8 space-y-8">
+      <div class="border-b-2 border-indigo-100 pb-5">
+        <span class="inline-block bg-gradient-to-r from-emerald-600 to-cyan-600 text-white text-xs font-extrabold px-3 py-1 rounded-full uppercase tracking-wider mb-1.5">
+          Page 3 • Experiments 2, 5, 6 &amp; 7
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-black text-indigo-950">
+          Student Portal Login (With Email Alert) &amp; JavaScript RegEx Registration
+        </h2>
+        <p class="text-xs sm:text-sm text-slate-600 mt-1">
+          Logging in triggers an instant security alert email message with your login timestamp and browser details. The registration form enforces all 8 fields with live JavaScript Regular Expression validation.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 xl:grid-cols-12 gap-8 items-start">
+        <!-- Left Column (5 cols): Experiment 2 Login + Live Email Notification Inbox -->
+        <div class="xl:col-span-5 space-y-5">
+          <div class="border-2 border-indigo-950 rounded-2xl overflow-hidden shadow-lg bg-white">
+            <div class="bg-gradient-to-r from-indigo-950 via-purple-900 to-pink-800 text-white px-5 py-4">
+              <span class="text-[11px] uppercase tracking-widest text-amber-300 font-extrabold">Experiment 2 • Email Alert Enabled</span>
+              <h3 class="text-lg font-extrabold">UPTTI Student / Faculty Login</h3>
+            </div>
+
+            <form id="page3-login-form" onsubmit="handlePage3Login(event)" onreset="resetPage3Login()" class="p-5 space-y-4">
+              <div>
+                <label for="p3-login-uname" class="block text-xs font-extrabold text-slate-800 uppercase mb-1">User Name / Roll Number:</label>
+                <input type="text" id="p3-login-uname" required placeholder="e.g., Aarav_CSE_2025"
+                  class="w-full px-3.5 py-2.5 border-2 border-slate-300 rounded-xl focus:border-indigo-600 focus:outline-none text-sm" />
+              </div>
+
+              <div>
+                <label for="p3-login-email" class="block text-xs font-extrabold text-slate-800 uppercase mb-1">E-mail ID (For Login Alert Message):</label>
+                <input type="email" id="p3-login-email" required placeholder="student@uptti.ac.in"
+                  class="w-full px-3.5 py-2.5 border-2 border-slate-300 rounded-xl focus:border-indigo-600 focus:outline-none text-sm" />
+              </div>
+
+              <div>
+                <label for="p3-login-pwd" class="block text-xs font-extrabold text-slate-800 uppercase mb-1">Password:</label>
+                <div class="relative">
+                  <input type="password" id="p3-login-pwd" required placeholder="Minimum 6 characters"
+                    class="w-full px-3.5 py-2.5 border-2 border-slate-300 rounded-xl focus:border-indigo-600 focus:outline-none text-sm pr-16" />
+                  <button type="button" onclick="togglePasswordVisibility('p3-login-pwd', this)"
+                    class="absolute right-2.5 top-1/2 -translate-y-1/2 text-xs font-bold text-indigo-900 bg-indigo-50 px-2 py-1 rounded border border-indigo-200">
+                    Show
+                  </button>
+                </div>
+              </div>
+
+              <div id="p3-login-feedback" class="hidden text-xs font-semibold p-3 rounded-xl"></div>
+
+              <div class="flex flex-wrap items-center gap-2.5 pt-1">
+                <button type="submit" class="bg-gradient-to-r from-indigo-900 to-pink-700 hover:brightness-110 text-white font-extrabold px-5 py-2.5 rounded-xl shadow cursor-pointer text-xs sm:text-sm">
+                  Submit &amp; Send Email Alert
+                </button>
+                <button type="reset" class="bg-slate-200 hover:bg-slate-300 text-slate-900 font-bold px-4 py-2.5 rounded-xl border border-slate-400 cursor-pointer text-xs sm:text-sm">
+                  Reset
+                </button>
+                <button type="button" onclick="fillPage3DemoLogin()" class="bg-amber-100 hover:bg-amber-200 text-amber-950 font-bold px-3.5 py-2.5 rounded-xl border border-amber-400 text-xs cursor-pointer">
+                  ⚡ Demo Fill
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Simulated Email Security Notification Card (Triggered on Login) -->
+          <div id="login-email-alert-box" class="border-2 border-emerald-500 bg-gradient-to-br from-emerald-50 to-cyan-50 rounded-2xl p-4 shadow-md">
+            <div class="flex items-center justify-between border-b border-emerald-200 pb-2 mb-2.5">
+              <span class="text-xs font-black uppercase text-emerald-900 flex items-center gap-1.5">
+                <span>📨</span> Security Login Email Notification Center
+              </span>
+              <span id="email-status-pill" class="text-[10px] font-extrabold bg-emerald-600 text-white px-2 py-0.5 rounded-full">
+                Ready
+              </span>
+            </div>
+            <div id="login-email-preview" class="text-xs text-slate-700 space-y-1.5">
+              <p class="text-slate-500 italic">Log in above to generate an instant automated security email message to your inbox.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column (7 cols): Experiments 5, 6 & 7 Full 8-Field Registration Form -->
+        <div class="xl:col-span-7 space-y-5">
+          <div class="border-2 border-indigo-200 rounded-2xl p-5 sm:p-6 bg-gradient-to-br from-slate-50 to-indigo-50/50 shadow">
+            <div class="border-b border-indigo-200 pb-3 mb-4">
+              <span class="text-xs font-extrabold uppercase text-pink-700 tracking-wider">Experiments 5, 6 &amp; 7 • All 8 Fields + JS Validation</span>
+              <h3 class="text-xl font-black text-indigo-950">Student Library Registration Form</h3>
+              <p class="text-xs text-slate-600 mt-0.5">
+                Validates: <strong>Name</strong> (alphabets only, &ge;6 chars), <strong>Password</strong> (&ge;6 chars), <strong>E-mail ID</strong> (<code class="bg-white px-1 rounded">name@domain.com</code>), and <strong>Phone Number</strong> (10 digits only).
+              </p>
+            </div>
+
+            <form id="p3-reg-form" onsubmit="validatePage3Registration(event)" onreset="resetPage3Registration()" novalidate class="space-y-4">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <!-- 1. Name -->
+                <div>
+                  <label for="p3-reg-name" class="block text-xs font-extrabold text-slate-800 uppercase mb-1">1. Name <span class="text-red-600">*</span></label>
+                  <input type="text" id="p3-reg-name" oninput="validateP3Field('name')" placeholder="Alphabets only, min 6 chars"
+                    class="w-full px-3.5 py-2 border-2 border-slate-300 rounded-xl bg-white text-sm focus:outline-none" />
+                  <p id="p3-err-name" class="text-xs font-semibold mt-1 hidden"></p>
+                </div>
+
+                <!-- 2. Password -->
+                <div>
+                  <label for="p3-reg-password" class="block text-xs font-extrabold text-slate-800 uppercase mb-1">2. Password <span class="text-red-600">*</span></label>
+                  <input type="password" id="p3-reg-password" oninput="validateP3Field('password')" placeholder="Minimum 6 characters"
+                    class="w-full px-3.5 py-2 border-2 border-slate-300 rounded-xl bg-white text-sm focus:outline-none" />
+                  <p id="p3-err-password" class="text-xs font-semibold mt-1 hidden"></p>
+                </div>
+
+                <!-- 3. E-mail ID -->
+                <div>
+                  <label for="p3-reg-email" class="block text-xs font-extrabold text-slate-800 uppercase mb-1">3. E-mail ID <span class="text-red-600">*</span></label>
+                  <input type="email" id="p3-reg-email" oninput="validateP3Field('email')" placeholder="name@domain.com"
+                    class="w-full px-3.5 py-2 border-2 border-slate-300 rounded-xl bg-white text-sm focus:outline-none" />
+                  <p id="p3-err-email" class="text-xs font-semibold mt-1 hidden"></p>
+                </div>
+
+                <!-- 4. Phone Number -->
+                <div>
+                  <label for="p3-reg-phone" class="block text-xs font-extrabold text-slate-800 uppercase mb-1">4. Phone Number <span class="text-red-600">*</span></label>
+                  <input type="tel" id="p3-reg-phone" maxlength="10" oninput="validateP3Field('phone')" placeholder="10 digits only"
+                    class="w-full px-3.5 py-2 border-2 border-slate-300 rounded-xl bg-white text-sm focus:outline-none" />
+                  <p id="p3-err-phone" class="text-xs font-semibold mt-1 hidden"></p>
+                </div>
+              </div>
+
+              <!-- 5. Sex (Radio Button) -->
+              <div>
+                <span class="block text-xs font-extrabold text-slate-800 uppercase mb-1">5. Sex</span>
+                <div class="flex flex-wrap gap-5 text-sm font-medium">
+                  <label class="inline-flex items-center gap-1.5 cursor-pointer">
+                    <input type="radio" name="p3sex" value="Male" checked class="accent-indigo-900"> Male
+                  </label>
+                  <label class="inline-flex items-center gap-1.5 cursor-pointer">
+                    <input type="radio" name="p3sex" value="Female" class="accent-indigo-900"> Female
+                  </label>
+                  <label class="inline-flex items-center gap-1.5 cursor-pointer">
+                    <input type="radio" name="p3sex" value="Other" class="accent-indigo-900"> Other
+                  </label>
+                </div>
+              </div>
+
+              <!-- 6. Date of Birth (3 Select Boxes) -->
+              <div>
+                <span class="block text-xs font-extrabold text-slate-800 uppercase mb-1">6. Date of Birth (3 Select Boxes)</span>
+                <div class="grid grid-cols-3 gap-2.5" id="p3-dob-selects">
+                  <!-- Populated via JS -->
+                </div>
+              </div>
+
+              <!-- 7. Languages Known (Checkboxes: English, Telugu, Hindi, Tamil) -->
+              <div>
+                <span class="block text-xs font-extrabold text-slate-800 uppercase mb-1">7. Languages Known</span>
+                <div class="flex flex-wrap gap-4 text-sm font-medium">
+                  <label class="inline-flex items-center gap-1.5 cursor-pointer">
+                    <input type="checkbox" name="p3lang" value="English" checked class="accent-indigo-900"> English
+                  </label>
+                  <label class="inline-flex items-center gap-1.5 cursor-pointer">
+                    <input type="checkbox" name="p3lang" value="Telugu" class="accent-indigo-900"> Telugu
+                  </label>
+                  <label class="inline-flex items-center gap-1.5 cursor-pointer">
+                    <input type="checkbox" name="p3lang" value="Hindi" checked class="accent-indigo-900"> Hindi
+                  </label>
+                  <label class="inline-flex items-center gap-1.5 cursor-pointer">
+                    <input type="checkbox" name="p3lang" value="Tamil" class="accent-indigo-900"> Tamil
+                  </label>
+                </div>
+              </div>
+
+              <!-- 8. Address (Text Area) -->
+              <div>
+                <label for="p3-reg-address" class="block text-xs font-extrabold text-slate-800 uppercase mb-1">8. Address</label>
+                <textarea id="p3-reg-address" rows="2" placeholder="Enter hostel room or residential address..."
+                  class="w-full px-3.5 py-2 border-2 border-slate-300 rounded-xl bg-white text-sm focus:outline-none"></textarea>
+              </div>
+
+              <div class="flex flex-wrap gap-3 pt-1">
+                <button type="submit" class="bg-gradient-to-r from-indigo-950 to-purple-800 hover:brightness-110 text-white font-extrabold px-6 py-2.5 rounded-xl shadow cursor-pointer text-sm">
+                  Validate &amp; Register Student
+                </button>
+                <button type="reset" class="bg-slate-200 hover:bg-slate-300 text-slate-900 font-bold px-5 py-2.5 rounded-xl border border-slate-400 cursor-pointer text-sm">
+                  Reset
+                </button>
+              </div>
+            </form>
+
+            <div id="p3-reg-success" class="hidden mt-4 p-3.5 bg-emerald-100 border-2 border-emerald-600 rounded-xl text-xs font-bold text-emerald-950"></div>
+          </div>
+
+          <!-- Registered Students Directory -->
+          <div class="overflow-x-auto">
+            <h4 class="text-sm font-black text-indigo-950 mb-2">🗂️ Registered UPTTI Library Students (<span id="reg-count-label">1</span>)</h4>
+            <table class="lab-table text-xs">
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>E-mail ID</th>
+                  <th>Phone</th>
+                  <th>Sex / DOB</th>
+                  <th>Languages</th>
+                </tr>
+              </thead>
+              <tbody id="p3-registered-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         PAGE 4: UPTTI KANPUR CSE DEPARTMENT (VISION, MISSION, PEOs, PSOs, POs, LAB RULES)
+         + CSS & MINI-PROJECT SHOWCASE (EXPERIMENTS 8, 9 & 10)
+         ======================================================================= -->
+    <section id="page-4-cse-csslab" class="page-section-wrapper rounded-2xl p-5 sm:p-8 space-y-8">
+      <div class="border-b-2 border-indigo-100 pb-5">
+        <span class="inline-block bg-gradient-to-r from-amber-500 to-rose-600 text-white text-xs font-extrabold px-3 py-1 rounded-full uppercase tracking-wider mb-1.5">
+          Page 4 • UPTTI Kanpur CSE Curriculum &amp; Experiments 8, 9 &amp; 10
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-black text-indigo-950">
+          Department of Computer Science &amp; Engineering (UPTTI Kanpur) &amp; CSS/JS Lab
+        </h2>
+        <p class="text-xs sm:text-sm text-slate-600 mt-1">
+          Complete academic documentation from the UPTTI Kanpur BCS353 Lab Manual (Vision, Mission, PEO1–PEO4, PSO1–PSO3, PO1–PO12, General Lab Rules) alongside interactive CSS &amp; Mini-Project experiments.
+        </p>
+      </div>
+
+      <!-- UPTTI Kanpur CSE Department Tabs (Vision/Mission, PEOs & PSOs, 12 POs, Lab Instructions) -->
+      <div class="bg-gradient-to-br from-indigo-50 via-purple-50 to-pink-50 border-2 border-indigo-200 rounded-2xl p-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-4 border-b border-indigo-200 pb-4">
+          <div class="flex items-center gap-3">
+            <div id="cse-dept-seal-clone" class="w-14 h-14 rounded-full bg-white p-1 border-2 border-indigo-950 shadow shrink-0 flex items-center justify-center overflow-hidden"></div>
+            <div>
+              <h3 class="text-base sm:text-lg font-black text-indigo-950">Uttar Pradesh Textile Technology Institute, Kanpur</h3>
+              <p class="text-xs font-bold text-pink-700">Department of Computer Science &amp; Engineering • NBA / AKTU Academic Framework</p>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="switchCseDocTab('vision')" id="csedoc-btn-vision" class="csedoc-tab px-3.5 py-2 rounded-xl text-xs font-extrabold bg-indigo-950 text-white cursor-pointer">
+              🎯 Vision &amp; Mission
+            </button>
+            <button onclick="switchCseDocTab('peo')" id="csedoc-btn-peo" class="csedoc-tab px-3.5 py-2 rounded-xl text-xs font-extrabold bg-white text-indigo-950 border border-indigo-200 cursor-pointer">
+              🎓 PEOs (1–4) &amp; PSOs (1–3)
+            </button>
+            <button onclick="switchCseDocTab('po')" id="csedoc-btn-po" class="csedoc-tab px-3.5 py-2 rounded-xl text-xs font-extrabold bg-white text-indigo-950 border border-indigo-200 cursor-pointer">
+              📊 12 Program Outcomes (POs)
+            </button>
+            <button onclick="switchCseDocTab('rules')" id="csedoc-btn-rules" class="csedoc-tab px-3.5 py-2 rounded-xl text-xs font-extrabold bg-white text-indigo-950 border border-indigo-200 cursor-pointer">
+              📋 General Lab Instructions (1–10)
+            </button>
+          </div>
+        </div>
+
+        <div id="cse-doc-content" class="text-xs sm:text-sm text-slate-800">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+
+      <!-- Experiments 8 & 9: CSS Font Selectors, Background-Repeat & Link Pseudo-Classes -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="border-2 border-pink-200 rounded-2xl p-5 bg-white space-y-4 shadow-sm">
+          <h3 class="exp8-serif-title text-lg font-bold">
+            Experiment 8 &amp; 9: CSS Font Selectors &amp; <span class="exp8-mono-code">background-repeat</span>
+          </h3>
+          <p class="text-xs text-slate-600">
+            Click any property below to test CSS tiling on the element background:
+          </p>
+          <div class="flex flex-wrap gap-1.5">
+            <button onclick="setPage4BgRepeat('repeat')" class="px-3 py-1.5 text-xs font-mono font-bold rounded-lg bg-indigo-950 text-amber-300 hover:bg-pink-700 cursor-pointer">repeat</button>
+            <button onclick="setPage4BgRepeat('repeat-x')" class="px-3 py-1.5 text-xs font-mono font-bold rounded-lg bg-indigo-950 text-amber-300 hover:bg-pink-700 cursor-pointer">repeat-x</button>
+            <button onclick="setPage4BgRepeat('repeat-y')" class="px-3 py-1.5 text-xs font-mono font-bold rounded-lg bg-indigo-950 text-amber-300 hover:bg-pink-700 cursor-pointer">repeat-y</button>
+            <button onclick="setPage4BgRepeat('no-repeat')" class="px-3 py-1.5 text-xs font-mono font-bold rounded-lg bg-indigo-950 text-amber-300 hover:bg-pink-700 cursor-pointer">no-repeat</button>
+          </div>
+          <div id="p4-bg-repeat-box" class="exp9-bg-playground p-6 rounded-xl min-h-[130px] flex flex-col justify-center items-center text-center">
+            <p class="exp8-serif-title font-bold text-base text-indigo-950 bg-white/95 px-3.5 py-1.5 rounded-lg shadow">
+              UTTAR PRADESH TEXTILE TECHNOLOGY INSTITUTE, KANPUR
+            </p>
+            <span id="p4-bg-repeat-label" class="mt-2 text-xs font-mono bg-indigo-950 text-white px-3 py-1 rounded-full">
+              Current: background-repeat: repeat;
+            </span>
+          </div>
+        </div>
+
+        <div class="border-2 border-indigo-200 rounded-2xl p-5 bg-white space-y-4 shadow-sm">
+          <h3 class="text-lg font-extrabold text-indigo-950">
+            Experiment 9: Anchor Pseudo-Classes (<code class="text-xs bg-indigo-50 px-1.5 py-0.5 rounded">a:link, :visited, :hover, :active</code>)
+          </h3>
+          <p class="text-xs text-slate-600">
+            Hover, click, and inspect all four CSS anchor states defined in the stylesheet:
+          </p>
+          <div class="p-4 bg-slate-50 rounded-xl border border-slate-200 flex flex-wrap gap-3 items-center justify-center">
+            <a href="#uptti-kanpur" onclick="event.preventDefault(); showToast('a:active & a:visited state triggered!')" class="exp9-demo-link">
+              UPTTI Kanpur Official
+            </a>
+            <a href="#aktu-bcs353" onclick="event.preventDefault(); showToast('AKTU BCS353 Lab Link Triggered!')" class="exp9-demo-link">
+              AKTU BCS353 Syllabus
+            </a>
+          </div>
+          <div class="grid grid-cols-2 gap-2 text-xs font-mono bg-indigo-50 p-3 rounded-xl border border-indigo-200">
+            <div><strong>a:link</strong> → Blue (#dbeafe)</div>
+            <div><strong>a:visited</strong> → Violet (#ede9fe)</div>
+            <div><strong>a:hover</strong> → Pink/Gold Gradient</div>
+            <div><strong>a:active</strong> → Indigo (#1e1b4b)</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Experiment 10: Interactive HTML + CSS + JS Mini-Project (BCS353 Lab & Viva To-Do Manager) -->
+      <div class="border-2 border-emerald-300 rounded-2xl p-5 bg-gradient-to-r from-emerald-50 to-teal-50">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div>
+            <span class="text-xs font-extrabold uppercase text-emerald-800">Experiment 10 • Integrated HTML + CSS + JS Topic</span>
+            <h3 class="text-lg font-black text-indigo-950">BCS353 Lab Practical &amp; Viva Preparation To-Do List</h3>
+          </div>
+          <span id="p4-todo-badge" class="text-xs font-extrabold bg-indigo-950 text-amber-300 px-3 py-1 rounded-full">
+            2/4 Done (50%)
+          </span>
+        </div>
+
+        <form onsubmit="addStudyTodo(event)" class="flex flex-col sm:flex-row gap-2 mb-4">
+          <input type="text" id="todo-input" placeholder="Add a new lab practical or viva preparation item..."
+            class="flex-1 px-3.5 py-2 border-2 border-emerald-300 rounded-xl bg-white text-sm focus:border-indigo-900 focus:outline-none" />
+          <select id="todo-priority" class="px-3 py-2 border-2 border-emerald-300 rounded-xl bg-white text-xs font-bold">
+            <option value="High">High Priority</option>
+            <option value="Medium">Medium Priority</option>
+            <option value="Low">Low Priority</option>
+          </select>
+          <button type="submit" class="bg-indigo-950 hover:bg-indigo-800 text-white font-extrabold px-5 py-2 rounded-xl text-sm cursor-pointer">
+            + Add Task
+          </button>
+        </form>
+
+        <ul id="p4-todo-list" class="space-y-2">
+          <!-- Populated dynamically -->
+        </ul>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-950/90 backdrop-blur-md text-slate-300 text-xs px-6 py-5 rounded-2xl border border-indigo-500/40 flex flex-col sm:flex-row items-center justify-between gap-2 shadow-xl">
+      <div>
+        <strong class="text-white">UTTAR PRADESH TEXTILE TECHNOLOGY INSTITUTE, KANPUR</strong> • Est. 1914 • Dept. of Computer Science &amp; Engineering
+      </div>
+      <div class="text-amber-300 font-bold">
+        BCS353 Web Designing Workshop • Ready for GitHub &amp; Lab Evaluation
+      </div>
+    </footer>
+  </div>
+
+  <!-- =========================================================================
+       MODALS (BOOK QUICK-VIEW, CHECKOUT RECEIPT, GITHUB README.MD)
+       ========================================================================= -->
+  <div id="book-detail-modal" class="fixed inset-0 bg-slate-950/80 z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-xl w-full p-6 border-2 border-indigo-950 shadow-2xl relative">
+      <button onclick="closeBookModal()" class="absolute top-4 right-4 text-slate-500 hover:text-slate-950 font-extrabold text-lg">✕</button>
+      <div id="book-detail-body"></div>
+    </div>
+  </div>
+
+  <div id="receipt-modal" class="fixed inset-0 bg-slate-950/80 z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full p-6 border-2 border-indigo-950 shadow-2xl">
+      <div class="flex items-center justify-between border-b pb-3 mb-4">
+        <div>
+          <h3 class="text-lg font-extrabold text-indigo-950">🧾 UPTTI Kanpur Book Store Invoice</h3>
+          <p class="text-xs text-slate-500">11/208, Souterganj, Kanpur - 208001</p>
+        </div>
+        <button onclick="closeReceiptModal()" class="text-slate-500 hover:text-slate-900 font-bold text-lg">✕</button>
+      </div>
+      <div id="receipt-body" class="text-sm space-y-2 text-slate-700"></div>
+      <div class="mt-5 flex justify-end gap-2">
+        <button onclick="window.print()" class="px-4 py-2 bg-slate-200 text-slate-900 font-bold rounded-lg hover:bg-slate-300 text-xs">🖨️ Print Invoice</button>
+        <button onclick="closeReceiptModal()" class="px-4 py-2 bg-indigo-950 text-white font-bold rounded-lg hover:bg-indigo-900 text-xs">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="github-modal" class="fixed inset-0 bg-slate-950/80 z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-2xl w-full p-6 border-2 border-indigo-950 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between border-b pb-3">
+        <h3 class="text-lg font-black text-indigo-950">🐙 GitHub Repository README.md (One-Click Copy)</h3>
+        <button onclick="closeGitHubModal()" class="text-slate-500 hover:text-slate-900 font-bold text-lg">✕</button>
+      </div>
+      <pre id="readme-pre" class="bg-slate-950 text-slate-200 p-4 rounded-xl font-mono text-xs overflow-x-auto max-h-80 whitespace-pre-wrap leading-relaxed"># Uttar Pradesh Textile Technology Institute, Kanpur
+## BCS353 Web Designing Workshop — Online Academic Book Store &amp; Digital Portal
+
+Built for **Department of Computer Science &amp; Engineering, Uttar Pradesh Textile Technology Institute, Kanpur** (`uptti.ac.in`, Est. 1914, Affiliated to AKTU Lucknow &amp; Approved by AICTE).
+
+### How to Use Official `uptti.ac.in` Logo in Your GitHub Repository
+- Save the official logo image from `https://uptti.ac.in` as **`uptti-logo.png`** in the same folder as `uptti_bookstore_lab.html`.
+- The portal automatically loads `./uptti-logo.png` first, tries official `uptti.ac.in` URLs next, and falls back seamlessly to the exact 32-tooth gear &amp; cross-hatched yarn bobbin UPTTI Kanpur emblem.
+
+### Key Features Implemented (All 10 Lab Experiments)
+1. **Interactive Neural Network &amp; Light-Bubble Cursor Canvas:** Real-time HTML5 `<canvas>` particle &amp; synapse animation with FX toggle.
+2. **Experiment 1 (3-Frame Storefront):** Top frame with official UPTTI Kanpur 1914 emblem, Left frame department navigation, Right frame dynamic viewport.
+3. **Experiment 2 (Login + Security Email Alert):** Student/Faculty authentication that generates an instant security email notification with timestamp and browser metadata.
+4. **Experiments 3 &amp; 4 (32-Book Catalogue &amp; Dynamic Cart):** Searchable, sortable textbook catalog across CSE, ECE, EEE, CIVIL, Textile Technology, and Mechanical Engineering with live USD/INR switching, shopping cart math, and printable invoices.
+5. **Experiments 5, 6 &amp; 7 (Registration &amp; JS RegEx Validation):** 8-field form validated via JavaScript RegEx (Name >= 6 alphabets, Password >= 6 chars, Email `name@domain.com`, 10-digit Phone) + persistent Registered Students Directory.
+6. **Experiments 8, 9 &amp; 10 (UPTTI CSE PEO/PSO/PO &amp; CSS/JS Lab):** Vision, Mission, PEO1–4, PSO1–3, PO1–12, General Lab Rules, interactive `background-repeat` tester, anchor pseudo-classes (`a:link/visited/hover/active`), and BCS353 To-Do Tracker.</pre>
+      <div class="flex justify-end gap-2">
+        <button onclick="copyReadmeToClipboard()" class="px-4 py-2 bg-indigo-950 text-amber-300 font-bold rounded-lg text-xs cursor-pointer">📋 Copy README.md</button>
+        <button onclick="closeGitHubModal()" class="px-4 py-2 bg-slate-200 text-slate-900 font-bold rounded-lg text-xs cursor-pointer">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       JAVASCRIPT: NEURAL CANVAS + ALL 10 LAB EXPERIMENTS + EMAIL LOGIN ALERT
+       ========================================================================= -->
+  <script>
+    /* =========================================================================
+       A. INTERACTIVE NEURAL NETWORK & GLOWING LIGHT BUBBLE CURSOR ENGINE
+       ========================================================================= */
+    let neuralFxEnabled = true;
+    const canvas = document.getElementById('neural-bubble-canvas');
+    const ctx = canvas.getContext('2d');
+    let width = canvas.width = window.innerWidth;
+    let height = canvas.height = window.innerHeight;
+
+    const mouse = { x: width / 2, y: height / 2, prevX: width / 2, prevY: height / 2, vx: 0, vy: 0, active: false, moving: false };
+    let cursorIdleTimer = null;
+    const NEURAL_COLORS = ['#38bdf8', '#f472b6', '#fbbf24', '#34d399', '#a78bfa', '#fb7185'];
+    let nodes = [];
+    let bubbles = [];
+
+    function initNeuralNodes() {
+      const count = Math.min(55, Math.floor((width * height) / 26000));
+      nodes = Array.from({ length: count }, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        vx: 0,
+        vy: 0,
+        r: Math.random() * 2.2 + 1.5,
+        color: NEURAL_COLORS[Math.floor(Math.random() * NEURAL_COLORS.length)]
+      }));
+
+      // Create stationary glowing ambient bubbles across the full webpage
+      const bubbleCount = Math.min(28, Math.floor((width * height) / 52000));
+      bubbles = Array.from({ length: bubbleCount }, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        vx: 0,
+        vy: 0,
+        radius: Math.random() * 14 + 7,
+        baseRadius: Math.random() * 14 + 7,
+        alpha: 0.42,
+        color: NEURAL_COLORS[Math.floor(Math.random() * NEURAL_COLORS.length)],
+        ephemeral: false
+      }));
+    }
+
+    function spawnCursorBubbles(x, y, moveVx, moveVy) {
+      if (!neuralFxEnabled) return;
+      for (let i = 0; i < 2; i++) {
+        bubbles.push({
+          x: x + (Math.random() - 0.5) * 16,
+          y: y + (Math.random() - 0.5) * 16,
+          vx: moveVx * 0.22 + (Math.random() - 0.5) * 1.4,
+          vy: moveVy * 0.22 + (Math.random() - 0.5) * 1.4,
+          radius: Math.random() * 12 + 6,
+          baseRadius: 10,
+          alpha: 0.85,
+          color: NEURAL_COLORS[Math.floor(Math.random() * NEURAL_COLORS.length)],
+          ephemeral: true
+        });
+      }
+      if (bubbles.length > 90) {
+        const idx = bubbles.findIndex(b => b.ephemeral);
+        if (idx !== -1) bubbles.splice(idx, 1);
+      }
+    }
+
+    function handlePointerMove(x, y) {
+      mouse.vx = x - mouse.x;
+      mouse.vy = y - mouse.y;
+      mouse.x = x;
+      mouse.y = y;
+      mouse.active = true;
+      mouse.moving = true;
+
+      clearTimeout(cursorIdleTimer);
+      cursorIdleTimer = setTimeout(() => {
+        mouse.moving = false;
+      }, 90);
+
+      spawnCursorBubbles(x, y, mouse.vx, mouse.vy);
+    }
+
+    window.addEventListener('resize', () => {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+      initNeuralNodes();
+    });
+
+    window.addEventListener('mousemove', (e) => {
+      handlePointerMove(e.clientX, e.clientY);
+    });
+
+    window.addEventListener('touchmove', (e) => {
+      if (e.touches && e.touches[0]) {
+        handlePointerMove(e.touches[0].clientX, e.touches[0].clientY);
+      }
+    }, { passive: true });
+
+    function animateNeuralCanvas() {
+      ctx.clearRect(0, 0, width, height);
+
+      if (neuralFxEnabled) {
+        // 1. Neural network nodes stay in a steady state until cursor moves near them
+        for (let i = 0; i < nodes.length; i++) {
+          const n = nodes[i];
+
+          if (mouse.moving) {
+            const mdx = n.x - mouse.x;
+            const mdy = n.y - mouse.y;
+            const mdist = Math.hypot(mdx, mdy);
+            if (mdist < 190 && mdist > 1) {
+              const force = (1 - mdist / 190) * 0.85;
+              n.vx += (mdx / mdist) * force + mouse.vx * 0.03;
+              n.vy += (mdy / mdist) * force + mouse.vy * 0.03;
+            }
+          }
+
+          // Smooth damping so nodes come back to rest when cursor stops
+          n.x += n.vx;
+          n.y += n.vy;
+          n.vx *= 0.88;
+          n.vy *= 0.88;
+
+          if (n.x < 10) { n.x = 10; n.vx *= -0.5; }
+          if (n.x > width - 10) { n.x = width - 10; n.vx *= -0.5; }
+          if (n.y < 10) { n.y = 10; n.vy *= -0.5; }
+          if (n.y > height - 10) { n.y = height - 10; n.vy *= -0.5; }
+
+          // Connect node to nearby nodes
+          for (let j = i + 1; j < nodes.length; j++) {
+            const m = nodes[j];
+            const dx = n.x - m.x;
+            const dy = n.y - m.y;
+            const dist = Math.hypot(dx, dy);
+            if (dist < 130) {
+              ctx.beginPath();
+              ctx.strokeStyle = `rgba(99, 102, 241, ${(1 - dist / 130) * 0.25})`;
+              ctx.lineWidth = 1;
+              ctx.moveTo(n.x, n.y);
+              ctx.lineTo(m.x, m.y);
+              ctx.stroke();
+            }
+          }
+
+          // Luminous neural synapses connecting cursor to nearby nodes
+          if (mouse.active) {
+            const mdx = n.x - mouse.x;
+            const mdy = n.y - mouse.y;
+            const mdist = Math.hypot(mdx, mdy);
+            if (mdist < 195) {
+              const grad = ctx.createLinearGradient(n.x, n.y, mouse.x, mouse.y);
+              grad.addColorStop(0, n.color);
+              grad.addColorStop(1, '#f59e0b');
+              ctx.beginPath();
+              ctx.strokeStyle = grad;
+              ctx.globalAlpha = (1 - mdist / 195) * (mouse.moving ? 0.85 : 0.45);
+              ctx.lineWidth = mouse.moving ? 1.8 : 1.1;
+              ctx.moveTo(n.x, n.y);
+              ctx.lineTo(mouse.x, mouse.y);
+              ctx.stroke();
+              ctx.globalAlpha = 1;
+            }
+          }
+
+          // Draw node glow dot over the page
+          ctx.beginPath();
+          ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+          ctx.fillStyle = n.color;
+          ctx.globalAlpha = 0.7;
+          ctx.fill();
+          ctx.globalAlpha = 1;
+        }
+
+        // 2. Bubbles stay still in place until cursor moves, then swirl & glide smoothly
+        for (let i = bubbles.length - 1; i >= 0; i--) {
+          const b = bubbles[i];
+
+          if (mouse.moving) {
+            const bdx = b.x - mouse.x;
+            const bdy = b.y - mouse.y;
+            const bdist = Math.hypot(bdx, bdy);
+            if (bdist < 210 && bdist > 1) {
+              const push = (1 - bdist / 210) * 1.45;
+              b.vx += (bdx / bdist) * push + mouse.vx * 0.05;
+              b.vy += (bdy / bdist) * push + mouse.vy * 0.05;
+            }
+          }
+
+          b.x += b.vx;
+          b.y += b.vy;
+          b.vx *= 0.90;
+          b.vy *= 0.90;
+
+          if (b.ephemeral) {
+            b.alpha -= 0.015;
+            b.radius *= 0.985;
+            if (b.alpha <= 0.02) {
+              bubbles.splice(i, 1);
+              continue;
+            }
+          } else {
+            // Keep persistent bubbles inside viewport so they rest calmly when cursor stops
+            if (b.x < 15) { b.x = 15; b.vx *= -0.6; }
+            if (b.x > width - 15) { b.x = width - 15; b.vx *= -0.6; }
+            if (b.y < 15) { b.y = 15; b.vy *= -0.6; }
+            if (b.y > height - 15) { b.y = height - 15; b.vy *= -0.6; }
+          }
+
+          const radial = ctx.createRadialGradient(b.x - b.radius * 0.25, b.y - b.radius * 0.25, 1, b.x, b.y, b.radius);
+          radial.addColorStop(0, 'rgba(255, 255, 255, 0.95)');
+          radial.addColorStop(0.45, b.color);
+          radial.addColorStop(1, 'rgba(255, 255, 255, 0)');
+
+          ctx.save();
+          ctx.globalAlpha = b.alpha;
+          ctx.beginPath();
+          ctx.arc(b.x, b.y, b.radius, 0, Math.PI * 2);
+          ctx.fillStyle = radial;
+          ctx.fill();
+          ctx.lineWidth = 1;
+          ctx.strokeStyle = 'rgba(255, 255, 255, 0.55)';
+          ctx.stroke();
+          ctx.restore();
+        }
+      }
+
+      requestAnimationFrame(animateNeuralCanvas);
+    }
+
+    function toggleNeuralFX() {
+      neuralFxEnabled = !neuralFxEnabled;
+      const btn = document.getElementById('fx-toggle-btn');
+      btn.textContent = neuralFxEnabled ? '✨ Neural FX: ON' : '✨ Neural FX: OFF';
+      showToast(neuralFxEnabled ? 'Neural Network & Light Bubbles Enabled' : 'Background FX Paused');
+    }
+
+    /* =========================================================================
+       B. MASSIVE STANDARD INTERNATIONAL BOOK CATALOGUE (32 BOOKS + O'REILLY AI)
+       ========================================================================= */
+    const BOOKS_DATA = [
+      // O'REILLY MEDIA ARTIFICIAL INTELLIGENCE & MACHINE LEARNING SERIES + CSE STANDARD AUTHORS (11 Books)
+      { id: 'oreilly-homl', title: 'Hands-On Machine Learning with Scikit-Learn, Keras & TensorFlow', author: 'Aurélien Géron', publisher: "O'Reilly Media", branch: 'CSE', semester: 'AI / ML', price: 58.0, amazonPrice: 58.0, amazonRating: 4.9, flipkartPrice: 61.5, flipkartRating: 4.8, stock: 24, edition: '3rd Ed. (O’Reilly)', isbn: '978-1098125974', coverBg: '#991b1b', coverAccent: '#fde047', badge: "O'REILLY AI", synopsis: "O'Reilly Media's #1 bestseller on practical Artificial Intelligence, neural networks, deep learning architectures, Transformers, and production ML pipelines." },
+      { id: 'oreilly-dmls', title: 'Designing Machine Learning Systems', author: 'Chip Huyen', publisher: "O'Reilly Media", branch: 'CSE', semester: 'AI / MLOps', price: 54.0, amazonPrice: 54.0, amazonRating: 4.9, flipkartPrice: 52.5, flipkartRating: 4.8, stock: 19, edition: '1st Ed. (O’Reilly)', isbn: '978-1098107963', coverBg: '#7f1d1d', coverAccent: '#fda4af', badge: "O'REILLY AI", synopsis: "Iterative engineering framework for building reliable, scalable, and continuously monitored real-world AI & machine learning systems." },
+      { id: 'oreilly-ai-eng', title: 'AI Engineering: Building Applications with Foundation Models', author: 'Chip Huyen', publisher: "O'Reilly Media", branch: 'CSE', semester: 'GenAI / LLMs', price: 62.0, amazonPrice: 62.0, amazonRating: 4.9, flipkartPrice: 64.0, flipkartRating: 4.9, stock: 21, edition: '2025 Ed. (O’Reilly)', isbn: '978-1098166304', coverBg: '#881337', coverAccent: '#fcd34d', badge: "O'REILLY AI", synopsis: "Complete O'Reilly guide to Foundation Models, RAG architectures, prompt engineering, fine-tuning, evaluation benchmarks, and AI agents." },
+      { id: 'oreilly-nlp', title: 'Natural Language Processing with Transformers', author: 'Lewis Tunstall, Leandro von Werra & Thomas Wolf', publisher: "O'Reilly Media", branch: 'CSE', semester: 'AI / NLP', price: 55.0, amazonPrice: 56.5, amazonRating: 4.8, flipkartPrice: 55.0, flipkartRating: 4.8, stock: 17, edition: 'Revised Ed. (O’Reilly)', isbn: '978-1098136796', coverBg: '#9a3412', coverAccent: '#fed7aa', badge: "O'REILLY AI", synopsis: "Authored by Hugging Face engineers; covers attention mechanisms, BERT, GPT, T5, text classification, summarization, and deployment." },
+      { id: 'oreilly-fastai', title: 'Deep Learning for Coders with fastai and PyTorch', author: 'Jeremy Howard & Sylvain Gugger', publisher: "O'Reilly Media", branch: 'CSE', semester: 'Deep Learning', price: 52.0, amazonPrice: 52.0, amazonRating: 4.8, flipkartPrice: 54.5, flipkartRating: 4.7, stock: 16, edition: '1st Ed. (O’Reilly)', isbn: '978-1492045526', coverBg: '#be123c', coverAccent: '#fef08a', badge: "O'REILLY AI", synopsis: "Top-down practical deep learning guide covering computer vision, NLP, tabular modeling, collaborative filtering, and PyTorch internals." },
+      { id: 'ai-russel', title: 'Artificial Intelligence: A Modern Approach', author: 'Stuart Russell & Peter Norvig', publisher: 'Pearson / Prentice Hall', branch: 'CSE', semester: 'Sem V', price: 63.0, amazonPrice: 63.0, amazonRating: 4.9, flipkartPrice: 65.0, flipkartRating: 4.8, stock: 14, edition: '4th Global Ed.', isbn: '978-0134610993', coverBg: '#065f46', coverAccent: '#34d399', badge: 'US STANDARD', synopsis: 'The definitive university textbook on intelligent agents, heuristic search, constraint satisfaction, probabilistic reasoning, and reinforcement learning.' },
+      { id: 'clrs-algo', title: 'Introduction to Algorithms (CLRS)', author: 'Thomas H. Cormen, Charles E. Leiserson, Ronald L. Rivest & Clifford Stein', publisher: 'MIT Press', branch: 'CSE', semester: 'Sem IV', price: 68.0, amazonPrice: 69.5, amazonRating: 4.9, flipkartPrice: 68.0, flipkartRating: 4.9, stock: 15, edition: '4th MIT Ed.', isbn: '978-0262046305', coverBg: '#0f172a', coverAccent: '#38bdf8', badge: 'MIT STANDARD', synopsis: 'Gold-standard MIT Press textbook covering asymptotic complexity, divide-and-conquer, dynamic programming, greedy algorithms, and NP-completeness.' },
+      { id: 'os-galvin', title: 'Operating System Concepts', author: 'Abraham Silberschatz, Peter B. Galvin & Greg Gagne', publisher: 'Wiley', branch: 'CSE', semester: 'Sem IV', price: 54.0, amazonPrice: 54.0, amazonRating: 4.8, flipkartPrice: 55.5, flipkartRating: 4.7, stock: 18, edition: '10th Ed.', isbn: '978-1119800361', coverBg: '#1e293b', coverAccent: '#fbbf24', badge: 'US STANDARD', synopsis: 'Classic Dinosaur Book on process scheduling, CPU synchronization, deadlocks, virtual memory paging, file systems, and Linux kernel design.' },
+      { id: 'dbms-korth', title: 'Database System Concepts', author: 'Abraham Silberschatz, Henry F. Korth & S. Sudarshan', publisher: 'McGraw Hill', branch: 'CSE', semester: 'Sem V', price: 56.0, amazonPrice: 57.5, amazonRating: 4.8, flipkartPrice: 56.0, flipkartRating: 4.8, stock: 20, edition: '7th Ed.', isbn: '978-0078022159', coverBg: '#701a75', coverAccent: '#f0abfc', badge: 'US STANDARD', synopsis: 'Comprehensive reference on ER modeling, Relational Algebra, SQL, Normalization (1NF–BCNF), ACID transactions, and B+ tree indexing.' },
+      { id: 'cn-tanenbaum', title: 'Computer Networks', author: 'Andrew S. Tanenbaum, Nick Feamster & David J. Wetherall', publisher: 'Pearson', branch: 'CSE', semester: 'Sem V', price: 59.0, amazonPrice: 59.0, amazonRating: 4.8, flipkartPrice: 61.0, flipkartRating: 4.7, stock: 16, edition: '6th Ed.', isbn: '978-0137523214', coverBg: '#1e3a8a', coverAccent: '#93c5fd', badge: 'US STANDARD', synopsis: 'Authoritative layered networking guide covering physical media, MAC protocols, IPv4/IPv6 routing, TCP congestion control, and TLS security.' },
+      { id: 'oreilly-html-css', title: 'HTML and CSS: Design and Build Websites & JavaScript Definitive Guide', author: 'David Flanagan & Jon Duckett', publisher: "O'Reilly Media / Wiley", branch: 'CSE', semester: 'Sem III (BCS353)', price: 46.0, amazonPrice: 46.0, amazonRating: 4.8, flipkartPrice: 48.0, flipkartRating: 4.7, stock: 28, edition: '7th Ed. (O’Reilly)', isbn: '978-1491952023', coverBg: '#3730a3', coverAccent: '#c7d2fe', badge: "O'REILLY WEB", synopsis: 'Standard reference for semantic HTML5, modern CSS Grid/Flexbox layouts, DOM manipulation, RegEx form validation, and asynchronous JS.' },
+
+      // ECE — INTERNATIONAL STANDARD AUTHORS (5 Books)
+      { id: 'ece-boylestad', title: 'Electronic Devices and Circuit Theory', author: 'Robert L. Boylestad & Louis Nashelsky', publisher: 'Pearson', branch: 'ECE', semester: 'Sem III', price: 52.0, amazonPrice: 52.0, amazonRating: 4.8, flipkartPrice: 53.5, flipkartRating: 4.8, stock: 20, edition: '11th Ed.', isbn: '978-0132622264', coverBg: '#0f766e', coverAccent: '#99f6e4', badge: 'US STANDARD', synopsis: 'Standard international textbook on PN junction diodes, BJT biasing, FET/MOSFET amplifiers, frequency response, and operational amplifiers.' },
+      { id: 'ece-oppenheim', title: 'Signals and Systems', author: 'Alan V. Oppenheim & Alan S. Willsky', publisher: 'Pearson / MIT', branch: 'ECE', semester: 'Sem IV', price: 58.5, amazonPrice: 59.5, amazonRating: 4.9, flipkartPrice: 58.5, flipkartRating: 4.8, stock: 15, edition: '2nd Ed.', isbn: '978-0138147570', coverBg: '#115e59', coverAccent: '#5eead4', badge: 'MIT STANDARD', synopsis: 'Foundational MIT textbook on continuous & discrete-time LTI systems, convolution, Fourier series/transforms, Laplace, and Z-transforms.' },
+      { id: 'ece-mano', title: 'Digital Design: With an Introduction to Verilog HDL', author: 'M. Morris Mano & Michael D. Ciletti', publisher: 'Pearson', branch: 'ECE', semester: 'Sem III', price: 49.0, amazonPrice: 49.0, amazonRating: 4.8, flipkartPrice: 50.5, flipkartRating: 4.8, stock: 27, edition: '6th Ed.', isbn: '978-0134549897', coverBg: '#0369a1', coverAccent: '#bae6fd', badge: 'US STANDARD', synopsis: 'Boolean algebra, Karnaugh maps, combinational circuits, synchronous sequential flip-flops, registers, counters, and Verilog HDL.' },
+      { id: 'ece-sedra', title: 'Microelectronic Circuits', author: 'Adel S. Sedra, Kenneth C. Smith, Tony Chan Carusone & Vincent Gaudet', publisher: 'Oxford University Press', branch: 'ECE', semester: 'Sem IV', price: 64.0, amazonPrice: 64.0, amazonRating: 4.9, flipkartPrice: 66.0, flipkartRating: 4.8, stock: 14, edition: '8th Oxford Ed.', isbn: '978-0190853464', coverBg: '#1d4ed8', coverAccent: '#93c5fd', badge: 'OXFORD STD', synopsis: 'World-standard microelectronics text covering CMOS analog/digital integrated circuits, differential amplifiers, feedback, and filters.' },
+      { id: 'ece-haykin', title: 'Communication Systems', author: 'Simon Haykin & Michael Moher', publisher: 'Wiley', branch: 'ECE', semester: 'Sem V', price: 55.0, amazonPrice: 56.5, amazonRating: 4.7, flipkartPrice: 55.0, flipkartRating: 4.7, stock: 12, edition: '5th Ed.', isbn: '978-0471697909', coverBg: '#047857', coverAccent: '#a7f3d0', badge: 'US STANDARD', synopsis: 'AM/FM modulation, random processes, noise analysis, PCM, digital modulation schemes (ASK, FSK, PSK, QAM), and Shannon information theory.' },
+
+      // EEE — INTERNATIONAL STANDARD AUTHORS (4 Books)
+      { id: 'eee-chapman', title: 'Electric Machinery Fundamentals', author: 'Stephen J. Chapman', publisher: 'McGraw Hill', branch: 'EEE', semester: 'Sem IV', price: 54.0, amazonPrice: 54.0, amazonRating: 4.8, flipkartPrice: 56.0, flipkartRating: 4.7, stock: 21, edition: '5th Ed.', isbn: '978-0073529547', coverBg: '#b45309', coverAccent: '#fde68a', badge: 'US STANDARD', synopsis: 'International standard reference on magnetic circuits, power transformers, AC/DC machinery fundamentals, synchronous & induction motors.' },
+      { id: 'eee-grainger', title: 'Power System Analysis', author: 'John J. Grainger & William D. Stevenson Jr.', publisher: 'McGraw Hill', branch: 'EEE', semester: 'Sem V', price: 57.0, amazonPrice: 58.0, amazonRating: 4.8, flipkartPrice: 57.0, flipkartRating: 4.7, stock: 13, edition: '2nd Ed.', isbn: '978-0070612938', coverBg: '#92400e', coverAccent: '#fcd34d', badge: 'US STANDARD', synopsis: 'Per-unit system modeling, bus admittance matrix, Gauss-Seidel & Newton-Raphson load flow studies, and symmetrical fault analysis.' },
+      { id: 'eee-nise', title: 'Control Systems Engineering', author: 'Norman S. Nise', publisher: 'Wiley', branch: 'EEE', semester: 'Sem IV', price: 59.5, amazonPrice: 59.5, amazonRating: 4.9, flipkartPrice: 61.5, flipkartRating: 4.8, stock: 16, edition: '8th Ed.', isbn: '978-1119474227', coverBg: '#78350f', coverAccent: '#fde68a', badge: 'US STANDARD', synopsis: 'Transfer functions, block diagram reduction, Routh-Hurwitz stability, Root Locus, Bode frequency plots, and state-space controller design.' },
+      { id: 'eee-sadiku', title: 'Fundamentals of Electric Circuits', author: 'Charles K. Alexander & Matthew N. O. Sadiku', publisher: 'McGraw Hill', branch: 'EEE', semester: 'Sem III', price: 49.5, amazonPrice: 51.0, amazonRating: 4.8, flipkartPrice: 49.5, flipkartRating: 4.8, stock: 28, edition: '7th Ed.', isbn: '978-1260226409', coverBg: '#c2410c', coverAccent: '#fed7aa', badge: 'US STANDARD', synopsis: 'Nodal and mesh analysis, Thevenin & Norton theorems, operational amplifiers, RLC transient response, AC power, and two-port networks.' },
+
+      // CIVIL — INTERNATIONAL STANDARD AUTHORS (4 Books)
+      { id: 'civil-hibbeler', title: 'Structural Analysis', author: 'Russell C. Hibbeler', publisher: 'Pearson', branch: 'CIVIL', semester: 'Sem IV', price: 58.0, amazonPrice: 58.0, amazonRating: 4.9, flipkartPrice: 60.0, flipkartRating: 4.8, stock: 17, edition: '10th Ed.', isbn: '978-0134610672', coverBg: '#334155', coverAccent: '#cbd5e1', badge: 'US STANDARD', synopsis: 'World-renowned structural engineering textbook covering determinate/indeterminate trusses, beams, frames, influence lines, and matrix analysis.' },
+      { id: 'civil-das', title: 'Principles of Geotechnical Engineering', author: 'Braja M. Das & Khaled Sobhan', publisher: 'Cengage Learning', branch: 'CIVIL', semester: 'Sem V', price: 54.0, amazonPrice: 55.5, amazonRating: 4.8, flipkartPrice: 54.0, flipkartRating: 4.8, stock: 23, edition: '10th Ed.', isbn: '978-0357420478', coverBg: '#475569', coverAccent: '#e2e8f0', badge: 'US STANDARD', synopsis: 'Standard geotechnical textbook on soil classification, permeability, consolidation settlement, Mohr-Coulomb shear strength, and foundations.' },
+      { id: 'civil-wolf', title: 'Elementary Surveying: An Introduction to Geomatics', author: 'Charles D. Ghilani & Paul R. Wolf', publisher: 'Pearson', branch: 'CIVIL', semester: 'Sem III', price: 51.0, amazonPrice: 51.0, amazonRating: 4.7, flipkartPrice: 53.0, flipkartRating: 4.6, stock: 26, edition: '16th Ed.', isbn: '978-0136822745', coverBg: '#1e293b', coverAccent: '#94a3b8', badge: 'US STANDARD', synopsis: 'Differential leveling, total station traversing, GNSS/GPS satellite surveying, photogrammetry, and GIS spatial mapping.' },
+      { id: 'civil-white', title: 'Fluid Mechanics', author: 'Frank M. White & Henry Xue', publisher: 'McGraw Hill', branch: 'CIVIL', semester: 'Sem III', price: 56.0, amazonPrice: 56.0, amazonRating: 4.8, flipkartPrice: 58.0, flipkartRating: 4.7, stock: 14, edition: '9th Ed.', isbn: '978-1260258318', coverBg: '#0f172a', coverAccent: '#7dd3fc', badge: 'US STANDARD', synopsis: 'Control-volume integral relations, Navier-Stokes differential equations, dimensional analysis, viscous pipe flow, and open-channel hydraulics.' },
+
+      // TEXTILE TECHNOLOGY — INTERNATIONAL STANDARD AUTHORS (5 Books - UPTTI Flagship)
+      { id: 'tt-oxtoby', title: 'Spun Yarn Technology', author: 'Eric Oxtoby', publisher: 'Butterworth-Heinemann (Elsevier)', branch: 'TT', semester: 'Sem IV', price: 52.0, amazonPrice: 52.0, amazonRating: 4.9, flipkartPrice: 54.0, flipkartRating: 4.8, stock: 19, edition: 'Elsevier Ed.', isbn: '978-0408014649', coverBg: '#881337', coverAccent: '#fda4af', badge: 'ELSEVIER STD', synopsis: 'Core international UPTTI Kanpur reference on blowroom opening, carding, drawing, combing, ring spinning, and rotor open-end spinning.' },
+      { id: 'tt-lord', title: 'Weaving: Conversion of Yarn to Fabric', author: 'Peter R. Lord & Mansour H. Mohamed', publisher: 'Woodhead Publishing (Elsevier)', branch: 'TT', semester: 'Sem V', price: 49.5, amazonPrice: 51.0, amazonRating: 4.8, flipkartPrice: 49.5, flipkartRating: 4.8, stock: 15, edition: '2nd Ed.', isbn: '978-1855734838', coverBg: '#9f1239', coverAccent: '#fecdd3', badge: 'WOODHEAD STD', synopsis: 'Winding, warping, sizing, primary & secondary loom motions, dobby/jacquard shedding, and air-jet/rapier shuttleless weaving.' },
+      { id: 'tt-booth', title: 'Principles of Textile Testing', author: 'J. E. Booth', publisher: 'Newnes-Butterworths', branch: 'TT', semester: 'Sem IV', price: 43.0, amazonPrice: 43.0, amazonRating: 4.8, flipkartPrice: 44.5, flipkartRating: 4.7, stock: 22, edition: '3rd UK Ed.', isbn: '978-0408000246', coverBg: '#be123c', coverAccent: '#ffe4e6', badge: 'UK STANDARD', synopsis: 'Standard reference on fiber length/fineness, yarn count, lea strength, Uster evenness/hairiness, and fabric tensile/tear testing.' },
+      { id: 'tt-broadbent', title: 'Basic Principles of Textile Coloration', author: 'Arthur D. Broadbent', publisher: 'Society of Dyers and Colourists (SDC UK)', branch: 'TT', semester: 'Sem V', price: 53.0, amazonPrice: 53.0, amazonRating: 4.8, flipkartPrice: 55.0, flipkartRating: 4.7, stock: 16, edition: 'SDC UK Ed.', isbn: '978-0901956767', coverBg: '#7f1d1d', coverAccent: '#fca5a5', badge: 'SDC UK STD', synopsis: 'Colorimetry, CIE Lab color spaces, dye-fiber thermodynamics, reactive/vat/disperse dyeing kinetics, and textile printing.' },
+      { id: 'tt-horrocks', title: 'Handbook of Technical Textiles', author: 'A. Richard Horrocks & Subhash C. Anand', publisher: 'Woodhead Publishing (Elsevier)', branch: 'TT', semester: 'Sem VI', price: 61.0, amazonPrice: 62.5, amazonRating: 4.9, flipkartPrice: 61.0, flipkartRating: 4.8, stock: 11, edition: '2nd Ed.', isbn: '978-1782424581', coverBg: '#831843', coverAccent: '#f9a8d4', badge: 'ELSEVIER STD', synopsis: 'High-performance aramid/carbon fibers, medical textiles, geotextiles, protective ballistic fabrics, and smart e-textiles.' },
+
+      // MECHANICAL & APPLIED SCIENCES — INTERNATIONAL STANDARD AUTHORS (3 Books)
+      { id: 'me-cengel', title: 'Thermodynamics: An Engineering Approach', author: 'Yunus A. Çengel, Michael A. Boles & Mehmet Kanoglu', publisher: 'McGraw Hill', branch: 'ME', semester: 'Sem III', price: 55.0, amazonPrice: 55.0, amazonRating: 4.9, flipkartPrice: 57.0, flipkartRating: 4.8, stock: 20, edition: '9th Ed.', isbn: '978-1259822674', coverBg: '#0c4a6e', coverAccent: '#7dd3fc', badge: 'US STANDARD', synopsis: 'Globally adopted McGraw-Hill textbook on energy analysis, entropy, exergy, gas/vapor power cycles, and refrigeration.' },
+      { id: 'me-beer', title: 'Mechanics of Materials', author: 'Ferdinand P. Beer, E. Russell Johnston Jr., John T. DeWolf & David F. Mazurek', publisher: 'McGraw Hill', branch: 'ME', semester: 'Sem III', price: 53.0, amazonPrice: 54.5, amazonRating: 4.8, flipkartPrice: 53.0, flipkartRating: 4.8, stock: 24, edition: '8th Ed.', isbn: '978-1260113273', coverBg: '#164e63', coverAccent: '#67e8f9', badge: 'US STANDARD', synopsis: 'Axial stress-strain, torsion of circular shafts, pure bending, transverse shear, Mohr circle stress transformation, and column buckling.' },
+      { id: 'me-kreyszig', title: 'Advanced Engineering Mathematics', author: 'Erwin Kreyszig', publisher: 'Wiley', branch: 'ME', semester: 'Sem I–III', price: 58.0, amazonPrice: 58.0, amazonRating: 4.9, flipkartPrice: 59.5, flipkartRating: 4.9, stock: 35, edition: '10th Ed.', isbn: '978-0470458365', coverBg: '#1e1b4b', coverAccent: '#a5b4fc', badge: 'WILEY STD', synopsis: 'Universal international B.Tech engineering mathematics reference: ODEs, Linear Algebra, Vector Calculus, Fourier & Complex Analysis.' }
+    ];
+
+    const DEPARTMENT_INFO = {
+      CSE: {
+        name: 'Department of Computer Science & Engineering (UPTTI Kanpur)',
+        short: 'CSE',
+        established: '2002',
+        affiliation: 'Dr. A.P.J. Abdul Kalam Technical University (AKTU), Lucknow & AICTE Approved',
+        labs: 'BCS353 Web Designing Workshop, Data Structures & Algorithms Lab, AI & ML Lab, DBMS & Cloud Computing Lab',
+        description: 'The Department of Computer Science & Engineering at UTTAR PRADESH TEXTILE TECHNOLOGY INSTITUTE, KANPUR imparts quality education and creates opportunities for students to meet technological challenges. Affiliated with Dr. A.P.J. Abdul Kalam Technical University, Lucknow and approved by AICTE, New Delhi, the department conducts regular Industrial Visits, Workshops, Seminars, and Coding Hackathons, with placements in TCS, Infosys, Wipro, HCL, IBM, Accenture & HP.'
+      },
+      ECE: {
+        name: 'Department of Electronics and Communication Engineering',
+        short: 'ECE',
+        established: '2002',
+        affiliation: 'Dr. A.P.J. Abdul Kalam Technical University (AKTU), Lucknow',
+        labs: 'VLSI Design Lab, Microprocessor 8085/8086 Lab, DSP Lab, Microwave & Antenna Lab',
+        description: 'Electronics and Communications Engineering (ECE) involves researching, designing, developing, and testing electronic equipment, microprocessors, solid-state devices, digital & analog communication, and satellite wave propagation systems.'
+      },
+      EEE: {
+        name: 'Department of Electrical and Electronics Engineering',
+        short: 'EEE',
+        established: '2004',
+        affiliation: 'Dr. A.P.J. Abdul Kalam Technical University (AKTU), Lucknow',
+        labs: 'Electrical Machines Lab, Power Electronics Lab, Control Systems Lab, Smart Grid Lab',
+        description: 'The Department of Electrical and Electronics Engineering prepares students for versatile careers across power generation, electrical machines, industrial control systems, and modern power electronics.'
+      },
+      CIVIL: {
+        name: 'Department of Civil Engineering',
+        short: 'CIVIL',
+        established: '2005',
+        affiliation: 'Dr. A.P.J. Abdul Kalam Technical University (AKTU), Lucknow',
+        labs: 'Structural Analysis Lab, Soil Mechanics Lab, Surveying & Total Station Lab, Concrete Lab',
+        description: 'Civil Engineering focuses on designing and developing sustainable public infrastructure—from nationwide transport networks and water supply systems to earthquake-resistant structures.'
+      },
+      TT: {
+        name: 'Department of Textile Technology & Textile Chemistry (Est. 1914)',
+        short: 'TT / TC',
+        established: '1914',
+        affiliation: 'Premier Government Institute in North India • AKTU Affiliated',
+        labs: 'Spinning Pilot Plant, Shuttleless Weaving Shed, NABL Textile Testing Lab, Dyeing & Finishing Lab',
+        description: 'Founded in 1914 in Kanpur, UPTTI is North India’s premier center of excellence in Textile Technology, Man-Made Fibre Technology, and Textile Chemistry.'
+      },
+      ME: {
+        name: 'Department of Mechanical Engineering & Applied Sciences',
+        short: 'ME / AS',
+        established: '1914',
+        affiliation: 'Dr. A.P.J. Abdul Kalam Technical University (AKTU), Lucknow',
+        labs: 'Thermodynamics Lab, Strength of Materials Lab, CAD/CAM Manufacturing Workshop',
+        description: 'Builds strong mathematical, physical, and thermo-mechanical engineering foundations across all B.Tech programs.'
+      }
+    };
+
+    /* =========================================================================
+       C. APPLICATION STATE (LOCALSTORAGE PERSISTENCE)
+       ========================================================================= */
+    const STORAGE_KEYS = {
+      CART: 'uptti_bookstore_cart_v3',
+      USER: 'uptti_bookstore_user_v3',
+      REG_USERS: 'uptti_registered_students_v3',
+      TODOS: 'uptti_bcs353_todos_v3',
+      EMAILS: 'uptti_login_emails_v3',
+      CUSTOM_LOGO: 'uptti_custom_logo_data_v1',
+      CUSTOM_TITLE: 'uptti_custom_college_title_v1',
+      THEME: 'uptti_portal_theme_v1'
+    };
+
+    let cart = JSON.parse(localStorage.getItem(STORAGE_KEYS.CART)) || [
+      { bookId: 'java-2', quantity: 2 },
+      { bookId: 'xml-bible', quantity: 1 }
+    ];
+    let loggedInUser = JSON.parse(localStorage.getItem(STORAGE_KEYS.USER)) || null;
+    let loginEmailLogs = JSON.parse(localStorage.getItem(STORAGE_KEYS.EMAILS)) || [];
+    let registeredStudents = JSON.parse(localStorage.getItem(STORAGE_KEYS.REG_USERS)) || [
+      {
+        name: 'Aarav Sharma',
+        email: 'aarav.cse25@uptti.ac.in',
+        phone: '9876543210',
+        sex: 'Male',
+        dob: '14-Aug-2005',
+        langs: 'English, Hindi',
+        address: 'Boys Hostel, UPTTI Kanpur'
+      }
+    ];
+    let studyTodos = JSON.parse(localStorage.getItem(STORAGE_KEYS.TODOS)) || [
+      { id: 1, text: 'Complete Experiment 1–4 (3-Frame Store, Login, Catalogue & Cart)', priority: 'High', done: true },
+      { id: 2, text: 'Verify JavaScript RegEx validation for Name, Password, Email & 10-digit Phone', priority: 'High', done: true },
+      { id: 3, text: 'Demonstrate CSS background-repeat & anchor pseudo-classes to Professor', priority: 'Medium', done: false },
+      { id: 4, text: 'Push repository & uptti-logo.png to GitHub Pages', priority: 'Low', done: false }
+    ];
+
+    let rightFrameView = 'home';
+    let rightFrameBranch = 'CSE';
+    let page2Branch = 'ALL';
+    let globalSearchQuery = '';
+    let currentSort = 'featured';
+    let inStockOnly = false;
+    let studentDiscountApplied = false;
+    let currentCurrency = 'USD';
+    let currentTheme = localStorage.getItem(STORAGE_KEYS.THEME) || 'light';
+    const USD_TO_INR = 84;
+    const LOGO_DB_NAME = 'UPTTI_Portal_Assets_DB';
+    const LOGO_STORE_NAME = 'logo_store';
+
+    function openLogoDatabase() {
+      return new Promise((resolve, reject) => {
+        if (!window.indexedDB) return reject('No IndexedDB');
+        const req = indexedDB.open(LOGO_DB_NAME, 1);
+        req.onupgradeneeded = (e) => {
+          const db = e.target.result;
+          if (!db.objectStoreNames.contains(LOGO_STORE_NAME)) {
+            db.createObjectStore(LOGO_STORE_NAME);
+          }
+        };
+        req.onsuccess = (e) => resolve(e.target.result);
+        req.onerror = (e) => reject(e.target.error);
+      });
+    }
+
+    async function saveLogoToAllStorages(dataUrl) {
+      // 1. Save in IndexedDB (handles large files reliably across reloads)
+      try {
+        const db = await openLogoDatabase();
+        await new Promise((resolve, reject) => {
+          const tx = db.transaction(LOGO_STORE_NAME, 'readwrite');
+          tx.objectStore(LOGO_STORE_NAME).put(dataUrl, 'saved_official_logo');
+          tx.oncomplete = () => resolve();
+          tx.onerror = (e) => reject(e.target.error);
+        });
+      } catch (e) {}
+
+      // 2. Save in localStorage
+      try {
+        localStorage.setItem(STORAGE_KEYS.CUSTOM_LOGO, dataUrl);
+      } catch (e) {}
+
+      // 3. Save in window.name as backup across iframe reloads
+      try {
+        window.name = 'UPTTI_LOGO::' + dataUrl;
+      } catch (e) {}
+    }
+
+    async function loadSavedLogoFromAllStorages() {
+      // Check IndexedDB first
+      try {
+        const db = await openLogoDatabase();
+        const idbLogo = await new Promise((resolve) => {
+          const tx = db.transaction(LOGO_STORE_NAME, 'readonly');
+          const req = tx.objectStore(LOGO_STORE_NAME).get('saved_official_logo');
+          req.onsuccess = () => resolve(req.result || null);
+          req.onerror = () => resolve(null);
+        });
+        if (idbLogo) return idbLogo;
+      } catch (e) {}
+
+      // Fallback to localStorage
+      try {
+        const lsLogo = localStorage.getItem(STORAGE_KEYS.CUSTOM_LOGO);
+        if (lsLogo) return lsLogo;
+      } catch (e) {}
+
+      // Fallback to window.name
+      try {
+        if (typeof window.name === 'string' && window.name.startsWith('UPTTI_LOGO::')) {
+          return window.name.slice('UPTTI_LOGO::'.length);
+        }
+      } catch (e) {}
+
+      return null;
+    }
+
+    function compressImageToDataURL(file, maxSize = 420) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = reject;
+        reader.onload = (e) => {
+          const img = new Image();
+          img.onerror = () => resolve(e.target.result);
+          img.onload = () => {
+            const c = document.createElement('canvas');
+            let w = img.width;
+            let h = img.height;
+            if (w > maxSize || h > maxSize) {
+              if (w > h) {
+                h = Math.round((h * maxSize) / w);
+                w = maxSize;
+              } else {
+                w = Math.round((w * maxSize) / h);
+                h = maxSize;
+              }
+            }
+            c.width = w;
+            c.height = h;
+            const context = c.getContext('2d');
+            context.drawImage(img, 0, 0, w, h);
+            resolve(c.toDataURL('image/png', 0.92));
+          };
+          img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function renderUploadedLogoIntoHeader(dataUrl) {
+      const wrapper = document.getElementById('uptti-logo-wrapper');
+      if (wrapper && dataUrl) {
+        wrapper.innerHTML = `<img src="${dataUrl}" alt="UPTTI Kanpur Official Logo" class="w-full h-full object-cover rounded-full bg-white" />`;
+      }
+      syncDepartmentSealClone();
+    }
+
+    function applyThemeMode(mode) {
+      currentTheme = mode === 'dark' ? 'dark' : 'light';
+      document.body.classList.remove('theme-light', 'theme-dark');
+      document.body.classList.add('theme-' + currentTheme);
+      const btn = document.getElementById('theme-toggle-btn');
+      if (btn) {
+        btn.innerHTML = currentTheme === 'dark' ? '☀️ Light Mode' : '🌙 Dark Mode';
+      }
+      try {
+        localStorage.setItem(STORAGE_KEYS.THEME, currentTheme);
+      } catch (e) {}
+    }
+
+    function toggleThemeMode() {
+      const next = currentTheme === 'dark' ? 'light' : 'dark';
+      applyThemeMode(next);
+      showToast(next === 'dark' ? 'Switched to Dark Mode' : 'Switched to Light Mode', next === 'dark' ? '🌙' : '☀️');
+    }
+
+    async function applySavedLogoAndTitle() {
+      const savedLogo = await loadSavedLogoFromAllStorages();
+      if (savedLogo) {
+        renderUploadedLogoIntoHeader(savedLogo);
+      }
+      try {
+        const savedTitle = localStorage.getItem(STORAGE_KEYS.CUSTOM_TITLE);
+        const titleEl = document.getElementById('college-main-title');
+        if (savedTitle && titleEl) {
+          titleEl.textContent = savedTitle;
+        }
+      } catch (e) {}
+      syncDepartmentSealClone();
+    }
+
+    function persistState() {
+      try {
+        localStorage.setItem(STORAGE_KEYS.CART, JSON.stringify(cart));
+        localStorage.setItem(STORAGE_KEYS.USER, JSON.stringify(loggedInUser));
+        localStorage.setItem(STORAGE_KEYS.REG_USERS, JSON.stringify(registeredStudents));
+        localStorage.setItem(STORAGE_KEYS.TODOS, JSON.stringify(studyTodos));
+        localStorage.setItem(STORAGE_KEYS.EMAILS, JSON.stringify(loginEmailLogs));
+      } catch (e) {
+        // Ignore storage quota errors in sandboxed iframes
+      }
+    }
+
+    function formatPrice(usdAmount) {
+      if (currentCurrency === 'INR') {
+        return '₹ ' + Math.round(usdAmount * USD_TO_INR).toLocaleString('en-IN');
+      }
+      return '$ ' + Number(usdAmount).toFixed(1).replace(/\.0$/, '');
+    }
+
+    function setCurrency(curr) {
+      currentCurrency = curr;
+      const usdBtn = document.getElementById('curr-USD');
+      const inrBtn = document.getElementById('curr-INR');
+      if (usdBtn && inrBtn) {
+        usdBtn.className = curr === 'USD'
+          ? 'px-2.5 py-1 font-bold bg-amber-400 text-slate-950 cursor-pointer'
+          : 'px-2.5 py-1 font-bold text-white hover:bg-white/10 cursor-pointer';
+        inrBtn.className = curr === 'INR'
+          ? 'px-2.5 py-1 font-bold bg-amber-400 text-slate-950 cursor-pointer'
+          : 'px-2.5 py-1 font-bold text-white hover:bg-white/10 cursor-pointer';
+      }
+      renderAllDynamicSections();
+    }
+
+    function handleOfficialLogoFallback(imgEl) {
+      const list = (imgEl.dataset.fallbacks || '').split(',').filter(Boolean);
+      const tried = parseInt(imgEl.dataset.triedCount || '0', 10);
+      if (tried < list.length) {
+        imgEl.dataset.triedCount = String(tried + 1);
+        imgEl.src = list[tried];
+      } else {
+        imgEl.classList.add('hidden');
+        const svgEl = document.getElementById('uptti-official-svg');
+        if (svgEl) svgEl.classList.remove('hidden');
+        syncDepartmentSealClone();
+      }
+    }
+
+    function syncDepartmentSealClone() {
+      const target = document.getElementById('cse-dept-seal-clone');
+      const wrapper = document.getElementById('uptti-logo-wrapper');
+      if (!target || !wrapper) return;
+      const img = wrapper.querySelector('img');
+      if (img && !img.classList.contains('hidden')) {
+        target.innerHTML = `<img src="${img.src}" alt="UPTTI Kanpur Crest" class="w-full h-full object-cover rounded-full scale-105" />`;
+      } else {
+        const svg = document.getElementById('uptti-official-svg');
+        if (svg) {
+          target.innerHTML = svg.outerHTML.replace('id="uptti-official-svg"', '').replace('hidden', '');
+        }
+      }
+    }
+
+    function toggleInlineTitleEdit() {
+      const titleEl = document.getElementById('college-main-title');
+      if (!titleEl) return;
+      const isEditing = titleEl.getAttribute('contenteditable') === 'true';
+      if (!isEditing) {
+        titleEl.setAttribute('contenteditable', 'true');
+        titleEl.classList.add('bg-white/20', 'px-2', 'rounded-lg', 'outline-dashed', 'outline-amber-300');
+        titleEl.focus();
+        showToast('Edit college name directly, then click Edit again to save', '✏️');
+      } else {
+        titleEl.removeAttribute('contenteditable');
+        titleEl.classList.remove('bg-white/20', 'px-2', 'rounded-lg', 'outline-dashed', 'outline-amber-300');
+        try {
+          localStorage.setItem(STORAGE_KEYS.CUSTOM_TITLE, titleEl.textContent.trim());
+        } catch (e) {}
+        showToast('College title permanently saved!', '✓');
+      }
+    }
+
+    async function handleCustomLogoUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      try {
+        const compressedDataUrl = await compressImageToDataURL(file, 420);
+        renderUploadedLogoIntoHeader(compressedDataUrl);
+        await saveLogoToAllStorages(compressedDataUrl);
+        showToast('Logo permanently saved in browser storage!', '✓');
+      } catch (err) {
+        showToast('Could not process image file', '⚠️');
+      }
+    }
+
+    function generateBookCoverSVG(book) {
+      const line1 = book.title.length > 20 ? book.title.substring(0, 19) : book.title;
+      const line2 = book.title.length > 20 ? book.title.substring(19, 36) + (book.title.length > 36 ? '...' : '') : book.edition;
+      return `
+        <svg width="82" height="108" viewBox="0 0 86 114" xmlns="http://www.w3.org/2000/svg" class="rounded-md shadow-md border border-slate-400 mx-auto shrink-0">
+          <rect x="0" y="0" width="86" height="114" rx="5" fill="${book.coverBg}"/>
+          <rect x="0" y="0" width="9" height="114" fill="rgba(0,0,0,0.35)"/>
+          <rect x="82" y="3" width="3" height="108" fill="#f8fafc" opacity="0.7"/>
+          <rect x="16" y="9" width="60" height="14" rx="3" fill="${book.coverAccent}"/>
+          <text x="46" y="19" text-anchor="middle" font-size="8" font-weight="800" fill="#0f172a">${book.branch} • ${book.semester}</text>
+          <circle cx="47" cy="49" r="16" fill="rgba(255,255,255,0.14)" stroke="${book.coverAccent}" stroke-width="1.5"/>
+          <text x="47" y="53" text-anchor="middle" font-size="10.5" font-weight="800" fill="#ffffff">${book.branch}</text>
+          <text x="47" y="77" text-anchor="middle" font-size="6.8" font-weight="700" fill="#ffffff">${line1}</text>
+          <text x="47" y="87" text-anchor="middle" font-size="6" fill="#e2e8f0">${line2}</text>
+          <text x="47" y="103" text-anchor="middle" font-size="5.8" font-weight="700" fill="${book.coverAccent}">UPTTI KANPUR</text>
+        </svg>
+      `;
+    }
+
+    function showToast(message, icon = '✓') {
+      const box = document.getElementById('toast-box');
+      document.getElementById('toast-message').textContent = message;
+      document.getElementById('toast-icon').textContent = icon;
+      box.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => box.classList.add('hidden'), 3200);
+    }
+
+    function scrollToSection(sectionId) {
+      const el = document.getElementById(sectionId);
+      if (el) el.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function updateHeaderBadges() {
+      const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+      document.getElementById('cart-badge').textContent = totalItems;
+      document.getElementById('email-log-badge').textContent = loginEmailLogs.length;
+
+      const userBadge = document.getElementById('user-session-badge');
+      if (loggedInUser) {
+        userBadge.innerHTML = `🎓 <strong class="text-amber-300">${loggedInUser}</strong> • <span class="underline cursor-pointer" onclick="logoutUser()">Logout</span>`;
+      } else {
+        userBadge.innerHTML = `Guest • <span class="underline cursor-pointer text-amber-300 font-bold" onclick="navigateTo('login')">Login</span>`;
+      }
+    }
+
+    /* =========================================================================
+       D. LOGIN WITH AUTOMATED SECURITY EMAIL NOTIFICATION MESSAGE
+       ========================================================================= */
+    function triggerLoginEmailNotification(username, email) {
+      const timestamp = new Date().toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' });
+      const refCode = 'SEC-' + Math.floor(100000 + Math.random() * 900000);
+      const subject = `Security Alert: New Login to UPTTI Kanpur Portal (${username})`;
+      const bodyText = `Dear ${username},\n\nWe detected a successful sign-in to your UTTAR PRADESH TEXTILE TECHNOLOGY INSTITUTE, KANPUR (BCS353 Web Portal) account.\n\n• Account: ${username}\n• Email: ${email}\n• Time: ${timestamp}\n• Reference ID: ${refCode}\n• Device: ${navigator.platform || 'Web Browser'}\n\nIf this was you, no further action is needed.\n\nRegards,\nIT Cell & Dept. of CSE, UPTTI Kanpur`;
+
+      const record = { username, email, timestamp, refCode, subject, bodyText };
+      loginEmailLogs.unshift(record);
+      loggedInUser = username;
+      persistState();
+      updateHeaderBadges();
+
+      const mailtoHref = `mailto:${encodeURIComponent(email)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyText)}`;
+
+      const emailBoxHTML = `
+        <div class="bg-white p-3.5 rounded-xl border border-emerald-300 shadow-sm space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-1 text-[11px] font-bold text-emerald-800">
+            <span>✅ Email Sent To: <u class="text-indigo-950">${email}</u></span>
+            <span class="font-mono bg-emerald-100 px-2 py-0.5 rounded">${refCode}</span>
+          </div>
+          <div class="text-xs font-extrabold text-slate-900">Subject: ${subject}</div>
+          <pre class="text-[11px] text-slate-700 bg-slate-50 p-2.5 rounded-lg border border-slate-200 whitespace-pre-wrap font-sans leading-relaxed">${bodyText}</pre>
+          <div class="pt-1 flex flex-wrap items-center justify-between gap-2">
+            <span class="text-[10px] text-slate-500">Dispatched at ${timestamp}</span>
+            <a href="${mailtoHref}" class="inline-flex items-center gap-1 bg-indigo-950 hover:bg-indigo-800 text-amber-300 font-bold text-[11px] px-3 py-1 rounded-lg">
+              ✉️ Open in Real Mail App
+            </a>
+          </div>
+        </div>
+      `;
+
+      const p3Preview = document.getElementById('login-email-preview');
+      const p3Status = document.getElementById('email-status-pill');
+      if (p3Preview && p3Status) {
+        p3Status.textContent = 'Email Sent ✓';
+        p3Preview.innerHTML = emailBoxHTML;
+      }
+
+      const rightFramePreview = document.getElementById('rf-login-email-preview');
+      if (rightFramePreview) {
+        rightFramePreview.innerHTML = emailBoxHTML;
+      }
+
+      showToast(`Login alert message sent to ${email}!`, '📧');
+    }
+
+    function handlePage3Login(e) {
+      e.preventDefault();
+      const uname = document.getElementById('p3-login-uname').value.trim();
+      const email = document.getElementById('p3-login-email').value.trim();
+      const pwd = document.getElementById('p3-login-pwd').value;
+      const fb = document.getElementById('p3-login-feedback');
+
+      fb.classList.remove('hidden', 'bg-red-100', 'text-red-800', 'bg-emerald-100', 'text-emerald-900');
+
+      const emailValid = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/.test(email);
+      if (!uname || !emailValid || pwd.length < 6) {
+        fb.classList.add('bg-red-100', 'text-red-800');
+        fb.textContent = 'Error: Enter a valid Username, valid Email (name@domain.com), and Password (>= 6 chars).';
+        return;
+      }
+
+      fb.classList.add('bg-emerald-100', 'text-emerald-900');
+      fb.textContent = `Authenticated as ${uname}! Security notification email dispatched to ${email}.`;
+      triggerLoginEmailNotification(uname, email);
+    }
+
+    function resetPage3Login() {
+      const fb = document.getElementById('p3-login-feedback');
+      if (fb) fb.classList.add('hidden');
+    }
+
+    function fillPage3DemoLogin() {
+      document.getElementById('p3-login-uname').value = 'Aarav_CSE_UPTTI';
+      document.getElementById('p3-login-email').value = 'aarav.cse25@uptti.ac.in';
+      document.getElementById('p3-login-pwd').value = 'uptti1914';
+      showToast('Demo login & email filled! Click Submit.', '⚡');
+    }
+
+    function togglePasswordVisibility(inputId, btn) {
+      const inp = document.getElementById(inputId);
+      if (inp.type === 'password') {
+        inp.type = 'text';
+        btn.textContent = 'Hide';
+      } else {
+        inp.type = 'password';
+        btn.textContent = 'Show';
+      }
+    }
+
+    function logoutUser() {
+      loggedInUser = null;
+      persistState();
+      updateHeaderBadges();
+      showToast('Logged out', '👋');
+    }
+
+    /* =========================================================================
+       E. PAGE 1: 3-FRAME NAVIGATION & RIGHT FRAME RENDERER
+       ========================================================================= */
+    function renderSidebarDepartments() {
+      const counts = {
+        ALL: BOOKS_DATA.length,
+        CSE: BOOKS_DATA.filter(b => b.branch === 'CSE').length,
+        ECE: BOOKS_DATA.filter(b => b.branch === 'ECE').length,
+        EEE: BOOKS_DATA.filter(b => b.branch === 'EEE').length,
+        CIVIL: BOOKS_DATA.filter(b => b.branch === 'CIVIL').length,
+        TT: BOOKS_DATA.filter(b => b.branch === 'TT').length,
+        ME: BOOKS_DATA.filter(b => b.branch === 'ME').length
+      };
+
+      const items = [
+        { key: 'CSE', icon: '💻', label: 'CSE (Computer Sci.)' },
+        { key: 'ECE', icon: '📡', label: 'ECE (Electronics)' },
+        { key: 'EEE', icon: '⚡', label: 'EEE (Electrical)' },
+        { key: 'CIVIL', icon: '🏗️', label: 'CIVIL Engineering' },
+        { key: 'TT', icon: '🧵', label: 'Textile Tech (UPTTI)' },
+        { key: 'ME', icon: '⚙️', label: 'Mech & Applied Sci.' },
+        { key: 'ALL', icon: '📚', label: 'All Books Catalogue' }
+      ];
+
+      document.getElementById('dept-nav-list').innerHTML = items.map(it => {
+        const isActive = (rightFrameView === 'dept' && rightFrameBranch === it.key) || (rightFrameView === 'catalogue' && it.key === 'ALL');
+        const clickFn = it.key === 'ALL' ? `navigateTo('catalogue')` : `navigateTo('dept', '${it.key}')`;
+        return `
+          <li>
+            <button onclick="${clickFn}"
+              class="w-full text-left px-3 py-2 rounded-xl border transition flex items-center justify-between shadow-sm cursor-pointer ${isActive ? 'bg-gradient-to-r from-indigo-950 to-pink-800 text-white border-indigo-950' : 'bg-white text-slate-900 border-indigo-200 hover:bg-indigo-900 hover:text-white'}">
+              <span>${it.icon} ${it.label}</span>
+              <span class="text-[11px] font-extrabold px-2 py-0.5 rounded-full ${isActive ? 'bg-amber-400 text-slate-950' : 'bg-indigo-100 text-indigo-950'}">${counts[it.key]}</span>
+            </button>
+          </li>
+        `;
+      }).join('');
+    }
+
+    function navigateTo(view, param = null) {
+      rightFrameView = view;
+      if (view === 'dept') rightFrameBranch = param || 'CSE';
+
+      document.querySelectorAll('.top-nav-cell').forEach(btn => btn.classList.remove('active-nav'));
+      if (document.getElementById('nav-' + view)) {
+        document.getElementById('nav-' + view).classList.add('active-nav');
+      }
+      renderSidebarDepartments();
+
+      const container = document.getElementById('right-frame-content');
+      container.classList.remove('fade-in-panel');
+      void container.offsetWidth;
+      container.classList.add('fade-in-panel');
+
+      if (view === 'home') {
+        renderRightFrameHome(container);
+      } else if (view === 'dept') {
+        renderRightFrameDept(container, rightFrameBranch);
+      } else if (view === 'login') {
+        renderRightFrameLogin(container);
+      } else if (view === 'registration') {
+        scrollToSection('page-3-auth-validation');
+        renderRightFrameHome(container);
+      } else if (view === 'catalogue') {
+        renderRightFrameCatalogue(container);
+      } else if (view === 'cart') {
+        renderRightFrameCart(container);
+      }
+    }
+
+    function renderRightFrameHome(container) {
+      container.innerHTML = `
+        <div class="space-y-6">
+          <div class="bg-gradient-to-r from-indigo-950 via-purple-900 to-pink-800 text-white rounded-2xl p-6 shadow-xl border border-amber-400/40">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <span class="bg-amber-400 text-slate-950 text-xs font-extrabold px-3 py-0.5 rounded-full">
+                Experiment 1: Classic 3-Frame Home Page
+              </span>
+              <span class="text-xs text-cyan-200 font-bold">UTTAR PRADESH TEXTILE TECHNOLOGY INSTITUTE, KANPUR</span>
+            </div>
+            <h2 class="text-2xl sm:text-3xl font-black tracking-tight mb-2">
+              UPTTI Kanpur Academic Book Store &amp; Digital Lab Portal
+            </h2>
+            <p class="text-slate-100 text-xs sm:text-sm leading-relaxed">
+              Welcome to the official online academic bookstore of <strong>UTTAR PRADESH TEXTILE TECHNOLOGY INSTITUTE, KANPUR</strong> (Est. 1914). Use the <strong>Left Frame</strong> to load department catalogues (<code class="bg-white/15 px-1 rounded">CSE</code>, <code class="bg-white/15 px-1 rounded">ECE</code>, <code class="bg-white/15 px-1 rounded">EEE</code>, <code class="bg-white/15 px-1 rounded">CIVIL</code>, <code class="bg-white/15 px-1 rounded">TT</code>) right here, or scroll down across all <strong>4 interactive pages</strong>.
+            </p>
+            <div class="mt-4 flex flex-wrap gap-2.5">
+              <a href="#page-2-catalogue-cart" class="bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold px-4 py-2 rounded-xl text-xs sm:text-sm shadow">
+                ↓ Scroll to Page 2: 32 Books &amp; Cart
+              </a>
+              <a href="#page-3-auth-validation" class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold px-4 py-2 rounded-xl text-xs sm:text-sm shadow">
+                ↓ Scroll to Page 3: Login Email Alert &amp; RegEx
+              </a>
+              <a href="#page-4-cse-csslab" class="bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-extrabold px-4 py-2 rounded-xl text-xs sm:text-sm shadow">
+                ↓ Scroll to Page 4: CSE Dept &amp; CSS Lab
+              </a>
+            </div>
+          </div>
+
+          <!-- Colorful Metric Cards -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3.5">
+            <div class="bg-gradient-to-br from-indigo-50 to-blue-100 border border-indigo-200 rounded-xl p-4 text-center">
+              <div class="text-2xl font-black text-indigo-950">1914</div>
+              <div class="text-xs font-bold text-indigo-800">UPTTI Kanpur Est.</div>
+            </div>
+            <div class="bg-gradient-to-br from-pink-50 to-rose-100 border border-pink-200 rounded-xl p-4 text-center">
+              <div class="text-2xl font-black text-pink-900">32 Books</div>
+              <div class="text-xs font-bold text-pink-800">6 Engineering Depts</div>
+            </div>
+            <div class="bg-gradient-to-br from-emerald-50 to-teal-100 border border-emerald-200 rounded-xl p-4 text-center">
+              <div class="text-2xl font-black text-emerald-900">Email Alert</div>
+              <div class="text-xs font-bold text-emerald-800">Instant Login Notice</div>
+            </div>
+            <div class="bg-gradient-to-br from-amber-50 to-yellow-100 border border-amber-200 rounded-xl p-4 text-center">
+              <div class="text-2xl font-black text-amber-900">10 / 10</div>
+              <div class="text-xs font-bold text-amber-800">BCS353 Labs Ready</div>
+            </div>
+          </div>
+
+          <!-- Experiment Matrix Table -->
+          <div class="overflow-x-auto">
+            <table class="lab-table text-xs sm:text-sm">
+              <thead>
+                <tr>
+                  <th class="w-24">Exp. No</th>
+                  <th>BCS353 Lab Manual Requirement</th>
+                  <th class="w-36 text-center">Quick Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="font-bold text-center">Exp 1</td>
+                  <td><strong>3-Frame Home Page:</strong> Top Frame (UPTTI Kanpur Logo, Name, Nav), Left Frame (CSE, ECE, EEE, CIVIL, TT), Right Frame (Dynamic Content).</td>
+                  <td class="text-center"><button onclick="navigateTo('dept', 'CSE')" class="text-indigo-800 font-bold underline">Load CSE Frame</button></td>
+                </tr>
+                <tr>
+                  <td class="font-bold text-center">Exp 2</td>
+                  <td><strong>Login Page + Email Alert:</strong> Username, Email, Password, Submit &amp; Reset + automated security alert email preview.</td>
+                  <td class="text-center"><button onclick="navigateTo('login')" class="text-indigo-800 font-bold underline">Open Login</button></td>
+                </tr>
+                <tr>
+                  <td class="font-bold text-center">Exp 3 &amp; 4</td>
+                  <td><strong>Catalogue &amp; Cart Tables:</strong> 32 textbooks with Cover Snapshot, Author, Publisher, Price, Add to Cart &amp; Total Amount.</td>
+                  <td class="text-center"><a href="#page-2-catalogue-cart" class="text-indigo-800 font-bold underline">Go to Page 2</a></td>
+                </tr>
+                <tr>
+                  <td class="font-bold text-center">Exp 5–7</td>
+                  <td><strong>Registration &amp; JS Validation:</strong> All 8 fields validated via RegEx (Name &ge;6 alphabets, Password &ge;6 chars, Email, 10-digit Phone).</td>
+                  <td class="text-center"><a href="#page-3-auth-validation" class="text-indigo-800 font-bold underline">Go to Page 3</a></td>
+                </tr>
+                <tr>
+                  <td class="font-bold text-center">Exp 8–10</td>
+                  <td><strong>UPTTI CSE PEO/PSO/PO &amp; CSS Lab:</strong> Vision, Mission, PEOs, POs, Lab Instructions, <code>background-repeat</code> &amp; To-Do Mini-App.</td>
+                  <td class="text-center"><a href="#page-4-cse-csslab" class="text-indigo-800 font-bold underline">Go to Page 4</a></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderRightFrameDept(container, branch) {
+      const info = DEPARTMENT_INFO[branch] || DEPARTMENT_INFO.CSE;
+      const books = BOOKS_DATA.filter(b => b.branch === branch);
+      container.innerHTML = `
+        <div class="space-y-5">
+          <div class="border-l-4 border-pink-600 bg-gradient-to-r from-indigo-50 to-pink-50 p-5 rounded-r-2xl border border-indigo-200">
+            <span class="text-xs font-extrabold uppercase bg-indigo-950 text-amber-300 px-3 py-1 rounded-full">${info.short} Department • Est. ${info.established}</span>
+            <h2 class="text-xl sm:text-2xl font-black text-indigo-950 mt-2 mb-1.5">${info.name}</h2>
+            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed mb-2">${info.description}</p>
+            <p class="text-xs text-indigo-900 font-semibold"><strong>🔬 Laboratories:</strong> ${info.labs}</p>
+          </div>
+          ${buildBooksTableHTML(books)}
+        </div>
+      `;
+    }
+
+    function renderRightFrameLogin(container) {
+      container.innerHTML = `
+        <div class="max-w-lg mx-auto space-y-4">
+          <div class="border-2 border-indigo-950 rounded-2xl overflow-hidden shadow-lg">
+            <div class="bg-gradient-to-r from-indigo-950 to-pink-800 text-white px-5 py-3.5 text-center">
+              <span class="text-xs uppercase text-amber-300 font-extrabold">Experiment 2 • Right Frame Login</span>
+              <h3 class="text-lg font-black underline">UPTTI Kanpur Portal Login</h3>
+            </div>
+            <form onsubmit="handleRightFrameLogin(event)" class="p-5 space-y-3.5">
+              <div>
+                <label class="block text-xs font-bold uppercase text-slate-700 mb-1">User Name:</label>
+                <input type="text" id="rf-login-uname" required placeholder="Enter Username" class="w-full px-3 py-2 border-2 border-slate-300 rounded-xl text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold uppercase text-slate-700 mb-1">E-mail ID (Receives Login Message):</label>
+                <input type="email" id="rf-login-email" required placeholder="student@uptti.ac.in" class="w-full px-3 py-2 border-2 border-slate-300 rounded-xl text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold uppercase text-slate-700 mb-1">Password:</label>
+                <input type="password" id="rf-login-pwd" required placeholder="Min 6 characters" class="w-full px-3 py-2 border-2 border-slate-300 rounded-xl text-sm" />
+              </div>
+              <div class="flex gap-2 justify-center pt-1">
+                <button type="submit" class="bg-indigo-950 text-white font-bold px-5 py-2 rounded-xl text-xs cursor-pointer">Submit &amp; Send Email</button>
+                <button type="reset" class="bg-slate-200 text-slate-900 font-bold px-5 py-2 rounded-xl text-xs cursor-pointer">Reset</button>
+              </div>
+            </form>
+          </div>
+          <div id="rf-login-email-preview"></div>
+        </div>
+      `;
+    }
+
+    function handleRightFrameLogin(e) {
+      e.preventDefault();
+      const u = document.getElementById('rf-login-uname').value.trim();
+      const em = document.getElementById('rf-login-email').value.trim();
+      const p = document.getElementById('rf-login-pwd').value;
+      if (!u || !em.includes('@') || p.length < 6) {
+        showToast('Enter valid Username, Email & 6+ char Password', '⚠️');
+        return;
+      }
+      triggerLoginEmailNotification(u, em);
+    }
+
+    function renderRightFrameCatalogue(container) {
+      container.innerHTML = `
+        <div class="space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="text-xl font-black text-indigo-950">Experiment 3: Book Catalogue Preview (Top Titles)</h3>
+            <a href="#page-2-catalogue-cart" class="text-xs font-extrabold text-pink-700 underline">View All 32 Books on Page 2 ↓</a>
+          </div>
+          ${buildBooksTableHTML(BOOKS_DATA.slice(0, 6))}
+        </div>
+      `;
+    }
+
+    function renderRightFrameCart(container) {
+      container.innerHTML = buildCartComponentHTML();
+    }
+
+    /* =========================================================================
+       F. PAGE 2: CATALOGUE & CART RENDERERS
+       ========================================================================= */
+    function getFilteredBooks(branchOverride = null) {
+      const targetBranch = branchOverride !== null ? branchOverride : page2Branch;
+      let list = [...BOOKS_DATA];
+      if (targetBranch && targetBranch !== 'ALL') {
+        list = list.filter(b => b.branch === targetBranch);
+      }
+      if (inStockOnly) {
+        list = list.filter(b => b.stock > 0);
+      }
+      if (globalSearchQuery.trim() !== '') {
+        const q = globalSearchQuery.toLowerCase().trim();
+        list = list.filter(b =>
+          b.title.toLowerCase().includes(q) ||
+          b.author.toLowerCase().includes(q) ||
+          b.publisher.toLowerCase().includes(q) ||
+          b.branch.toLowerCase().includes(q) ||
+          b.isbn.toLowerCase().includes(q)
+        );
+      }
+      if (currentSort === 'price-asc') list.sort((a, b) => Math.min(a.amazonPrice, a.flipkartPrice) - Math.min(b.amazonPrice, b.flipkartPrice));
+      else if (currentSort === 'price-desc') list.sort((a, b) => Math.min(b.amazonPrice, b.flipkartPrice) - Math.min(a.amazonPrice, a.flipkartPrice));
+      else if (currentSort === 'rating-desc') list.sort((a, b) => Math.max(b.amazonRating, b.flipkartRating) - Math.max(a.amazonRating, a.flipkartRating));
+      return list;
+    }
+
+    function getStoreSearchUrls(book) {
+      const query = encodeURIComponent(`${book.title} ${book.author} ${book.isbn}`);
+      return {
+        amazon: `https://www.amazon.in/s?k=${query}`,
+        flipkart: `https://www.flipkart.com/search?q=${query}`
+      };
+    }
+
+    function openExternalStore(platform, bookId) {
+      const book = BOOKS_DATA.find(b => b.id === bookId);
+      if (!book) return;
+      const urls = getStoreSearchUrls(book);
+      const targetUrl = platform === 'Amazon' ? urls.amazon : urls.flipkart;
+      showToast(`Opening "${book.title}" on ${platform}...`, platform === 'Amazon' ? '🟠' : '🔵');
+      window.open(targetUrl, '_blank', 'noopener,noreferrer');
+    }
+
+    function setPage2Branch(br) {
+      page2Branch = br;
+      renderPage2CatalogueAndCart();
+    }
+
+    function handleGlobalSearch(val) {
+      globalSearchQuery = val;
+      document.getElementById('clear-search-btn').classList.toggle('hidden', val.trim() === '');
+      renderPage2CatalogueAndCart();
+    }
+
+    function clearGlobalSearch() {
+      globalSearchQuery = '';
+      document.getElementById('global-search-input').value = '';
+      document.getElementById('clear-search-btn').classList.add('hidden');
+      renderPage2CatalogueAndCart();
+    }
+
+    function handleSortChange(val) {
+      currentSort = val;
+      renderPage2CatalogueAndCart();
+    }
+
+    function handleStockFilter(checked) {
+      inStockOnly = checked;
+      renderPage2CatalogueAndCart();
+    }
+
+    function buildBooksTableHTML(booksList) {
+      if (booksList.length === 0) {
+        return `<div class="p-8 text-center bg-slate-50 rounded-xl border-2 border-dashed border-slate-300 text-sm font-bold text-slate-600">No books match your search/filter criteria.</div>`;
+      }
+      return `
+        <table class="lab-table text-xs sm:text-sm">
+          <thead>
+            <tr>
+              <th class="w-28 text-center">Cover Page</th>
+              <th>Standard Textbook, Author, Publisher &amp; ISBN</th>
+              <th class="w-56 text-center">Amazon vs Flipkart (Price &amp; Rating)</th>
+              <th class="w-48 text-center">Purchase / Add to Cart</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${booksList.map(book => {
+              const urls = getStoreSearchUrls(book);
+              const amazonCheaper = book.amazonPrice <= book.flipkartPrice;
+              const bestPrice = Math.min(book.amazonPrice, book.flipkartPrice);
+              return `
+              <tr>
+                <td class="text-center cursor-pointer" onclick="openBookModal('${book.id}')">${generateBookCoverSVG(book)}</td>
+                <td>
+                  <div class="flex flex-wrap items-center gap-1.5 mb-1">
+                    <span class="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full ${book.badge.includes("O'REILLY") ? 'bg-rose-700 text-white border border-rose-900' : 'bg-indigo-100 text-indigo-950 border border-indigo-300'}">
+                      ${book.badge} • ${book.branch}
+                    </span>
+                    <span class="text-[11px] font-bold text-amber-600">★ ${book.rating}</span>
+                    <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">
+                      Best Deal: ${formatPrice(bestPrice)} (${amazonCheaper ? 'Amazon' : 'Flipkart'})
+                    </span>
+                  </div>
+                  <div onclick="openBookModal('${book.id}')" class="text-base font-extrabold text-indigo-950 hover:text-pink-700 hover:underline cursor-pointer">
+                    Book: ${book.title}
+                  </div>
+                  <div class="text-slate-700"><strong>Author:</strong> ${book.author}</div>
+                  <div class="text-slate-600"><strong>Publication:</strong> ${book.publisher} (${book.edition})</div>
+                  <div class="text-[11px] font-mono text-slate-400">ISBN-13: ${book.isbn}</div>
+                </td>
+                <td class="text-center">
+                  <div class="space-y-1.5 text-left">
+                    <!-- Amazon Rating & Price Pill -->
+                    <div class="flex items-center justify-between px-2.5 py-1.5 rounded-lg border ${amazonCheaper ? 'bg-amber-50 border-amber-400' : 'bg-slate-50 border-slate-200'}">
+                      <div>
+                        <div class="text-[11px] font-black text-slate-900 flex items-center gap-1">
+                          <span class="text-amber-600">●</span> Amazon
+                          ${amazonCheaper ? '<span class="text-[9px] bg-emerald-600 text-white px-1.5 rounded">LOWEST</span>' : ''}
+                        </div>
+                        <div class="text-[10px] font-bold text-amber-700">★ ${book.amazonRating} / 5</div>
+                      </div>
+                      <div class="text-right font-black text-xs text-slate-950">
+                        ${formatPrice(book.amazonPrice)}
+                      </div>
+                    </div>
+
+                    <!-- Flipkart Rating & Price Pill -->
+                    <div class="flex items-center justify-between px-2.5 py-1.5 rounded-lg border ${!amazonCheaper ? 'bg-blue-50 border-blue-400' : 'bg-slate-50 border-slate-200'}">
+                      <div>
+                        <div class="text-[11px] font-black text-blue-950 flex items-center gap-1">
+                          <span class="text-blue-600">●</span> Flipkart
+                          ${!amazonCheaper ? '<span class="text-[9px] bg-emerald-600 text-white px-1.5 rounded">LOWEST</span>' : ''}
+                        </div>
+                        <div class="text-[10px] font-bold text-blue-700">★ ${book.flipkartRating} / 5</div>
+                      </div>
+                      <div class="text-right font-black text-xs text-blue-950">
+                        ${formatPrice(book.flipkartPrice)}
+                      </div>
+                    </div>
+                  </div>
+                </td>
+                <td class="text-center space-y-1.5">
+                  <div class="grid grid-cols-2 gap-1">
+                    <a href="${urls.amazon}" target="_blank" rel="noopener noreferrer"
+                       onclick="showToast('Opening ${book.title.replace(/'/g, '')} on Amazon...', '🟠')"
+                       class="inline-flex items-center justify-center gap-1 bg-gradient-to-r from-amber-500 to-orange-400 hover:brightness-105 text-slate-950 font-black px-2 py-1.5 rounded-lg border border-slate-900 shadow-sm text-[11px]">
+                      Amazon ↗
+                    </a>
+                    <a href="${urls.flipkart}" target="_blank" rel="noopener noreferrer"
+                       onclick="showToast('Opening ${book.title.replace(/'/g, '')} on Flipkart...', '🔵')"
+                       class="inline-flex items-center justify-center gap-1 bg-gradient-to-r from-blue-600 to-indigo-600 hover:brightness-105 text-white font-black px-2 py-1.5 rounded-lg border border-blue-950 shadow-sm text-[11px]">
+                      Flipkart ↗
+                    </a>
+                  </div>
+                  <button onclick="addToCart('${book.id}')"
+                    class="w-full inline-flex items-center justify-center gap-1.5 bg-amber-300 hover:bg-amber-400 active:scale-95 text-slate-950 font-extrabold px-3 py-1.5 rounded-full border border-slate-900 shadow-sm cursor-pointer text-[11px]">
+                    <span>🛒</span> Add to Lab Cart
+                  </button>
+                  <button onclick="openBookModal('${book.id}')" class="block w-full text-[11px] font-bold text-indigo-800 hover:underline cursor-pointer">
+                    Compare &amp; Quick View
+                  </button>
+                </td>
+              </tr>
+            `;}).join('')}
+          </tbody>
+        </table>
+      `;
+    }
+
+    function addToCart(bookId) {
+      const existing = cart.find(item => item.bookId === bookId);
+      if (existing) existing.quantity += 1;
+      else cart.push({ bookId, quantity: 1 });
+      persistState();
+      updateHeaderBadges();
+      renderPage2CatalogueAndCart();
+      if (rightFrameView === 'cart') renderRightFrameCart(document.getElementById('right-frame-content'));
+      const book = BOOKS_DATA.find(b => b.id === bookId);
+      showToast(`Added "${book.title}" to Cart!`);
+    }
+
+    function buildCartComponentHTML() {
+      let subtotal = 0;
+      const rowsHTML = cart.map(item => {
+        const book = BOOKS_DATA.find(b => b.id === item.bookId);
+        if (!book) return '';
+        const amount = book.price * item.quantity;
+        subtotal += amount;
+        return `
+          <tr>
+            <td class="font-extrabold text-indigo-950">${book.title} <span class="text-xs font-normal text-slate-500">(${book.branch})</span></td>
+            <td class="text-center font-semibold">${formatPrice(book.price)}</td>
+            <td class="text-center">
+              <div class="inline-flex items-center border border-slate-400 rounded-lg overflow-hidden bg-white">
+                <button onclick="updateCartQty('${book.id}', -1)" class="px-2.5 py-1 bg-slate-100 hover:bg-slate-200 font-bold cursor-pointer">−</button>
+                <span class="px-3 py-1 font-extrabold text-sm">${item.quantity}</span>
+                <button onclick="updateCartQty('${book.id}', 1)" class="px-2.5 py-1 bg-slate-100 hover:bg-slate-200 font-bold cursor-pointer">+</button>
+              </div>
+            </td>
+            <td class="text-center font-extrabold text-slate-900">${formatPrice(amount)}</td>
+            <td class="text-center">
+              <button onclick="removeFromCart('${book.id}')" class="text-xs font-bold text-red-600 hover:underline cursor-pointer">Remove</button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      const discount = studentDiscountApplied ? subtotal * 0.1 : 0;
+      const finalTotal = subtotal - discount;
+
+      return `
+        <div class="space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="text-xs font-extrabold uppercase text-pink-700">Experiment 4 • Live Shopping Cart</span>
+              <h3 class="text-xl font-black text-indigo-950">Your Selected Textbooks &amp; Billing</h3>
+            </div>
+            <div class="flex gap-2">
+              <button onclick="loadManualSampleCart()" class="text-xs font-bold bg-indigo-50 hover:bg-indigo-100 text-indigo-950 border border-indigo-200 px-3 py-1.5 rounded-lg cursor-pointer">
+                Load Manual Sample (Java 2 &amp; XML Bible)
+              </button>
+              <button onclick="clearCart()" class="text-xs font-bold bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 px-3 py-1.5 rounded-lg cursor-pointer">
+                Clear Cart
+              </button>
+            </div>
+          </div>
+
+          ${cart.length === 0 ? `
+            <div class="p-8 text-center bg-slate-50 rounded-xl border-2 border-dashed border-slate-300 text-sm font-bold text-slate-600">
+              Cart is empty. Click "Add to cart" on any book above.
+            </div>
+          ` : `
+            <div class="overflow-x-auto">
+              <table class="lab-table text-xs sm:text-sm">
+                <thead>
+                  <tr>
+                    <th>Book Name</th>
+                    <th class="text-center">Price</th>
+                    <th class="text-center">Quantity</th>
+                    <th class="text-center">Amount</th>
+                    <th class="text-center">Action</th>
+                  </tr>
+                </thead>
+                <tbody>${rowsHTML}</tbody>
+                <tfoot>
+                  <tr class="bg-amber-50 font-bold">
+                    <td colspan="3" class="text-right">Subtotal:</td>
+                    <td class="text-center">${formatPrice(subtotal)}</td>
+                    <td></td>
+                  </tr>
+                  ${studentDiscountApplied ? `
+                    <tr class="bg-emerald-50 text-emerald-800 font-bold">
+                      <td colspan="3" class="text-right">UPTTI Student ID Concession (10%):</td>
+                      <td class="text-center">− ${formatPrice(discount)}</td>
+                      <td></td>
+                    </tr>
+                  ` : ''}
+                  <tr class="bg-indigo-950 text-white text-base font-extrabold">
+                    <td colspan="3" class="text-right">Total Amount:</td>
+                    <td class="text-center text-amber-300">${formatPrice(finalTotal)}</td>
+                    <td></td>
+                  </tr>
+                </tfoot>
+              </table>
+            </div>
+
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-4 bg-indigo-50/70 p-4 rounded-xl border border-indigo-200">
+              <label class="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-indigo-950 cursor-pointer">
+                <input type="checkbox" ${studentDiscountApplied ? 'checked' : ''} onchange="toggleStudentDiscount(this.checked)" class="w-4 h-4 accent-indigo-950">
+                Apply 10% UPTTI Kanpur Student Discount
+              </label>
+              <button onclick="openReceiptModal(${finalTotal})" class="bg-gradient-to-r from-emerald-600 to-teal-600 hover:brightness-110 text-white font-extrabold px-6 py-2.5 rounded-xl shadow cursor-pointer text-xs sm:text-sm">
+                Generate Official Invoice (${formatPrice(finalTotal)})
+              </button>
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    function renderPage2CatalogueAndCart() {
+      const books = getFilteredBooks(page2Branch);
+      document.getElementById('page2-catalogue-container').innerHTML = buildBooksTableHTML(books);
+      document.getElementById('page2-cart-container').innerHTML = buildCartComponentHTML();
+    }
+
+    function updateCartQty(bookId, delta) {
+      const item = cart.find(i => i.bookId === bookId);
+      if (!item) return;
+      item.quantity += delta;
+      if (item.quantity <= 0) cart = cart.filter(i => i.bookId !== bookId);
+      persistState();
+      updateHeaderBadges();
+      renderPage2CatalogueAndCart();
+      if (rightFrameView === 'cart') renderRightFrameCart(document.getElementById('right-frame-content'));
+    }
+
+    function removeFromCart(bookId) {
+      cart = cart.filter(i => i.bookId !== bookId);
+      persistState();
+      updateHeaderBadges();
+      renderPage2CatalogueAndCart();
+      if (rightFrameView === 'cart') renderRightFrameCart(document.getElementById('right-frame-content'));
+    }
+
+    function clearCart() {
+      cart = [];
+      persistState();
+      updateHeaderBadges();
+      renderPage2CatalogueAndCart();
+      if (rightFrameView === 'cart') renderRightFrameCart(document.getElementById('right-frame-content'));
+    }
+
+    function loadManualSampleCart() {
+      cart = [
+        { bookId: 'java-2', quantity: 2 },
+        { bookId: 'xml-bible', quantity: 1 }
+      ];
+      persistState();
+      updateHeaderBadges();
+      renderPage2CatalogueAndCart();
+      if (rightFrameView === 'cart') renderRightFrameCart(document.getElementById('right-frame-content'));
+      showToast('Loaded Lab Manual sample order');
+    }
+
+    function toggleStudentDiscount(checked) {
+      studentDiscountApplied = checked;
+      renderPage2CatalogueAndCart();
+      if (rightFrameView === 'cart') renderRightFrameCart(document.getElementById('right-frame-content'));
+    }
+
+    /* =========================================================================
+       G. PAGE 3: REGISTRATION VALIDATION (EXPERIMENTS 5, 6 & 7)
+       ========================================================================= */
+    function initPage3DobSelects() {
+      const days = Array.from({ length: 31 }, (_, i) => `<option value="${i + 1}">${i + 1}</option>`).join('');
+      const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+        .map(m => `<option value="${m}">${m}</option>`).join('');
+      const years = Array.from({ length: 26 }, (_, i) => `<option value="${2008 - i}">${2008 - i}</option>`).join('');
+
+      document.getElementById('p3-dob-selects').innerHTML = `
+        <select id="p3-dob-day" class="px-3 py-2 border-2 border-slate-300 rounded-xl bg-white text-sm"><option value="">Date</option>${days}</select>
+        <select id="p3-dob-month" class="px-3 py-2 border-2 border-slate-300 rounded-xl bg-white text-sm"><option value="">Month</option>${months}</select>
+        <select id="p3-dob-year" class="px-3 py-2 border-2 border-slate-300 rounded-xl bg-white text-sm"><option value="">Year</option>${years}</select>
+      `;
+    }
+
+    function setP3FieldStatus(inputEl, msgEl, isValid, message) {
+      msgEl.classList.remove('hidden', 'text-red-600', 'text-emerald-700');
+      inputEl.classList.remove('border-slate-300', 'border-red-500', 'border-emerald-600');
+      if (isValid) {
+        inputEl.classList.add('border-emerald-600');
+        msgEl.classList.add('text-emerald-700');
+        msgEl.textContent = '✓ ' + message;
+      } else {
+        inputEl.classList.add('border-red-500');
+        msgEl.classList.add('text-red-600');
+        msgEl.textContent = '✕ ' + message;
+      }
+      return isValid;
+    }
+
+    function validateP3Field(field) {
+      if (field === 'name') {
+        const el = document.getElementById('p3-reg-name');
+        const err = document.getElementById('p3-err-name');
+        const val = el.value.trim();
+        const valid = /^[a-zA-Z\s]+$/.test(val) && val.replace(/\s/g, '').length >= 6;
+        return setP3FieldStatus(el, err, valid, valid ? 'Valid Name (Alphabets only, >= 6 chars).' : 'Name must contain only alphabets and be at least 6 characters long.');
+      }
+      if (field === 'password') {
+        const el = document.getElementById('p3-reg-password');
+        const err = document.getElementById('p3-err-password');
+        const valid = el.value.length >= 6;
+        return setP3FieldStatus(el, err, valid, valid ? 'Valid Password (>= 6 chars).' : 'Password must be at least 6 characters long.');
+      }
+      if (field === 'email') {
+        const el = document.getElementById('p3-reg-email');
+        const err = document.getElementById('p3-err-email');
+        const valid = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/.test(el.value.trim());
+        return setP3FieldStatus(el, err, valid, valid ? 'Valid Email format.' : 'Please enter a valid email address (e.g., name@domain.com).');
+      }
+      if (field === 'phone') {
+        const el = document.getElementById('p3-reg-phone');
+        const err = document.getElementById('p3-err-phone');
+        const valid = /^\d{10}$/.test(el.value.trim());
+        return setP3FieldStatus(el, err, valid, valid ? 'Valid 10-digit Phone Number.' : 'Phone number must contain exactly 10 digits.');
+      }
+      return true;
+    }
+
+    function validatePage3Registration(e) {
+      e.preventDefault();
+      const v1 = validateP3Field('name');
+      const v2 = validateP3Field('password');
+      const v3 = validateP3Field('email');
+      const v4 = validateP3Field('phone');
+
+      if (!v1 || !v2 || !v3 || !v4) {
+        showToast('Please correct the highlighted validation errors', '⚠️');
+        return;
+      }
+
+      const name = document.getElementById('p3-reg-name').value.trim();
+      const email = document.getElementById('p3-reg-email').value.trim();
+      const phone = document.getElementById('p3-reg-phone').value.trim();
+      const sex = document.querySelector('input[name="p3sex"]:checked')?.value || 'Male';
+      const dob = [
+        document.getElementById('p3-dob-day').value,
+        document.getElementById('p3-dob-month').value,
+        document.getElementById('p3-dob-year').value
+      ].filter(Boolean).join('-') || 'Not specified';
+      const langs = Array.from(document.querySelectorAll('input[name="p3lang"]:checked')).map(c => c.value).join(', ') || 'None';
+      const address = document.getElementById('p3-reg-address').value.trim() || 'UPTTI Kanpur';
+
+      registeredStudents.unshift({ name, email, phone, sex, dob, langs, address });
+      persistState();
+      renderRegisteredStudentsTable();
+
+      const box = document.getElementById('p3-reg-success');
+      box.classList.remove('hidden');
+      box.textContent = `✅ Registration Validated & Saved! Welcome ${name} (${email} • ${phone}).`;
+      showToast('Student Registered Successfully!');
+    }
+
+    function resetPage3Registration() {
+      ['name', 'password', 'email', 'phone'].forEach(f => {
+        const inp = document.getElementById('p3-reg-' + f);
+        const err = document.getElementById('p3-err-' + f);
+        if (inp) {
+          inp.classList.remove('border-red-500', 'border-emerald-600');
+          inp.classList.add('border-slate-300');
+        }
+        if (err) err.classList.add('hidden');
+      });
+      document.getElementById('p3-reg-success').classList.add('hidden');
+    }
+
+    function renderRegisteredStudentsTable() {
+      document.getElementById('reg-count-label').textContent = registeredStudents.length;
+      document.getElementById('p3-registered-tbody').innerHTML = registeredStudents.map(st => `
+        <tr>
+          <td class="font-bold text-indigo-950">${st.name}</td>
+          <td>${st.email}</td>
+          <td class="font-mono">${st.phone}</td>
+          <td>${st.sex} (${st.dob})</td>
+          <td>${st.langs}</td>
+        </tr>
+      `).join('');
+    }
+
+    /* =========================================================================
+       H. PAGE 4: UPTTI KANPUR CSE DOCS (VISION, MISSION, PEO, PSO, PO, RULES)
+       ========================================================================= */
+    function switchCseDocTab(tab) {
+      document.querySelectorAll('.csedoc-tab').forEach(btn => {
+        btn.className = 'csedoc-tab px-4 py-2 rounded-xl text-xs font-extrabold bg-white text-indigo-950 border border-indigo-200 cursor-pointer';
+      });
+      const activeBtn = document.getElementById('csedoc-btn-' + tab);
+      if (activeBtn) {
+        activeBtn.className = 'csedoc-tab px-4 py-2 rounded-xl text-xs font-extrabold bg-indigo-950 text-white cursor-pointer';
+      }
+
+      const content = document.getElementById('cse-doc-content');
+      if (tab === 'vision') {
+        content.innerHTML = `
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="bg-white p-4 rounded-xl border border-indigo-200 shadow-sm">
+              <h4 class="font-black text-indigo-950 text-base mb-1.5">🎯 Vision (Dept. of CSE, UPTTI Kanpur)</h4>
+              <p class="leading-relaxed text-slate-700">To acknowledge quality education and instill high patterns of discipline making the students technologically superior and ethically strong which involves the improvement in the quality of life in human race.</p>
+            </div>
+            <div class="bg-white p-4 rounded-xl border border-pink-200 shadow-sm">
+              <h4 class="font-black text-pink-900 text-base mb-1.5">🚀 Mission (Dept. of CSE, UPTTI Kanpur)</h4>
+              <p class="leading-relaxed text-slate-700">To achieve and impart holistic technical education using the best of infrastructure, outstanding technical and teaching expertise to establish the students into competent and confident engineers. Evolving the center of excellence through creative and innovative teaching learning practices for promoting academic achievement to produce internationally accepted competitive and world class professionals.</p>
+            </div>
+          </div>
+        `;
+      } else if (tab === 'peo') {
+        content.innerHTML = `
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="bg-white p-4 rounded-xl border border-indigo-200 space-y-2">
+              <h4 class="font-black text-indigo-950 text-base">Programme Educational Objectives (PEOs)</h4>
+              <p><strong>PEO1 — Analytical Skills:</strong> Facilitate graduates with the ability to visualize, gather information, articulate, analyze, solve complex problems, and make decisions.</p>
+              <p><strong>PEO2 — Technical Skills:</strong> Prepare graduates for immediate employment, certifications, and deeper understanding in advanced areas of Computer Science, higher education, and research.</p>
+              <p><strong>PEO3 — Soft Skills:</strong> Foster effective communication, self-confidence, positive attitude, teamwork, and leadership.</p>
+              <p><strong>PEO4 — Professional Ethics:</strong> Instill ethical responsibilities, grooming, safety codes, and adaptability to technological advancements.</p>
+            </div>
+            <div class="bg-white p-4 rounded-xl border border-emerald-200 space-y-2">
+              <h4 class="font-black text-emerald-950 text-base">Program Specific Outcomes (PSOs)</h4>
+              <p><strong>PSO1 — Fundamentals &amp; Critical Knowledge:</strong> Understand working principles of computer systems and components, applying knowledge to build, assess, and analyze software and hardware aspects.</p>
+              <p><strong>PSO2 — Software Development Knowledge:</strong> Comprehensive skills in programming languages, software process models, and methodologies to plan, develop, test, and manage software systems individually or in teams.</p>
+              <p><strong>PSO3 — Computing Domain &amp; Research:</strong> Apply professional, managerial, and domain-specific tools to identify research gaps and provide innovative solutions.</p>
+            </div>
+          </div>
+        `;
+      } else if (tab === 'po') {
+        const pos = [
+          'PO1. Engineering Knowledge: Apply mathematics, science, and engineering fundamentals to complex problems.',
+          'PO2. Problem Analysis: Identify, formulate, review research literature, and analyze complex engineering problems.',
+          'PO3. Design / Development of Solutions: Design system components or processes meeting public health, safety, and societal needs.',
+          'PO4. Conduct Investigations of Complex Problems: Use research-based knowledge, experiments, and data interpretation.',
+          'PO5. Modern Tool Usage: Select and apply modern engineering and IT tools with an understanding of limitations.',
+          'PO6. The Engineer and Society: Assess societal, health, safety, legal, and cultural issues in professional practice.',
+          'PO7. Environment and Sustainability: Understand the impact of engineering solutions in societal and environmental contexts.',
+          'PO8. Ethics: Apply ethical principles and commit to professional ethics and responsibilities.',
+          'PO9. Individual and Team Work: Function effectively as an individual and as a member or leader in diverse teams.',
+          'PO10. Communication: Communicate effectively on complex engineering activities, write reports, and present clearly.',
+          'PO11. Project Management and Finance: Apply engineering and management principles to manage projects in multidisciplinary environments.',
+          'PO12. Life-Long Learning: Engage in independent and life-long learning in the broadest context of technological change.'
+        ];
+        content.innerHTML = `
+          <div class="bg-white p-4 rounded-xl border border-indigo-200 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 text-xs">
+            ${pos.map(p => `<div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200 font-medium">${p}</div>`).join('')}
+          </div>
+        `;
+      } else if (tab === 'rules') {
+        const rules = [
+          '1. Arrive at the laboratory at least 5 minutes before the scheduled starting time.',
+          '2. Plan your task properly before commencement and come prepared with synopsis/program details.',
+          '3. Carry your Laboratory Observation Notes, updated Laboratory Record, Proper Dress Code, and Identity Card.',
+          '4. Sign in the laboratory login register, record TIME-IN, and occupy your allotted computer system.',
+          '5. Execute your experiment in the lab, record results in the observation notebook, and get certified by faculty.',
+          '6. Maintain discipline, politeness, and cooperation with all laboratory staff.',
+          '7. Utilize branded computer systems and lab equipment with proper care.',
+          '8. Keep mobile phones in SWITCHED OFF mode during laboratory sessions.',
+          '9. Obtain faculty permission before leaving the laboratory during working hours.',
+          '10. LOG OFF / SHUT DOWN the computer system properly before leaving the lab.'
+        ];
+        content.innerHTML = `
+          <div class="bg-white p-4 rounded-xl border border-amber-200 grid grid-cols-1 md:grid-cols-2 gap-2 text-xs">
+            ${rules.map(r => `<div class="p-2.5 rounded-lg bg-amber-50/70 border border-amber-200 font-semibold">${r}</div>`).join('')}
+          </div>
+        `;
+      }
+    }
+
+    function setPage4BgRepeat(mode) {
+      document.getElementById('p4-bg-repeat-box').style.backgroundRepeat = mode;
+      document.getElementById('p4-bg-repeat-label').textContent = `Current: background-repeat: ${mode};`;
+    }
+
+    function renderStudyTodos() {
+      const doneCount = studyTodos.filter(t => t.done).length;
+      const pct = studyTodos.length ? Math.round((doneCount / studyTodos.length) * 100) : 0;
+      document.getElementById('p4-todo-badge').textContent = `${doneCount}/${studyTodos.length} Done (${pct}%)`;
+
+      document.getElementById('p4-todo-list').innerHTML = studyTodos.map(todo => `
+        <li class="flex items-center justify-between bg-white px-3.5 py-2.5 rounded-xl border border-emerald-200 text-xs sm:text-sm">
+          <label class="flex items-center gap-2.5 cursor-pointer flex-1">
+            <input type="checkbox" ${todo.done ? 'checked' : ''} onchange="toggleStudyTodo(${todo.id})" class="w-4 h-4 accent-indigo-950" />
+            <span class="${todo.done ? 'line-through text-slate-400' : 'font-semibold text-slate-800'}">${todo.text}</span>
+            <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full ${todo.priority === 'High' ? 'bg-red-100 text-red-800' : todo.priority === 'Medium' ? 'bg-amber-100 text-amber-800' : 'bg-slate-100 text-slate-700'}">
+              ${todo.priority}
+            </span>
+          </label>
+          <button onclick="deleteStudyTodo(${todo.id})" class="text-xs text-red-600 font-bold hover:underline ml-3 cursor-pointer">Delete</button>
+        </li>
+      `).join('');
+    }
+
+    function addStudyTodo(e) {
+      e.preventDefault();
+      const inp = document.getElementById('todo-input');
+      const prio = document.getElementById('todo-priority').value;
+      const text = inp.value.trim();
+      if (!text) return;
+      studyTodos.push({ id: Date.now(), text, priority: prio, done: false });
+      inp.value = '';
+      persistState();
+      renderStudyTodos();
+      showToast('Task added & saved');
+    }
+
+    function toggleStudyTodo(id) {
+      const item = studyTodos.find(t => t.id === id);
+      if (item) item.done = !item.done;
+      persistState();
+      renderStudyTodos();
+    }
+
+    function deleteStudyTodo(id) {
+      studyTodos = studyTodos.filter(t => t.id !== id);
+      persistState();
+      renderStudyTodos();
+    }
+
+    /* =========================================================================
+       I. MODALS (BOOK DETAILS WITH AMAZON/FLIPKART COMPARISON, INVOICE, GITHUB)
+       ========================================================================= */
+    function openBookModal(bookId) {
+      const book = BOOKS_DATA.find(b => b.id === bookId);
+      if (!book) return;
+      const urls = getStoreSearchUrls(book);
+      const amazonBest = book.amazonPrice <= book.flipkartPrice;
+      document.getElementById('book-detail-body').innerHTML = `
+        <div class="flex flex-col sm:flex-row gap-5 items-center sm:items-start">
+          <div class="scale-110 mt-2">${generateBookCoverSVG(book)}</div>
+          <div class="space-y-2.5 text-sm flex-1">
+            <span class="text-[11px] font-extrabold uppercase bg-indigo-950 text-amber-300 px-2.5 py-0.5 rounded-full">${book.badge} • ${book.branch} • ${book.edition}</span>
+            <h3 class="text-xl font-black text-indigo-950">${book.title}</h3>
+            <p><strong>Standard Author:</strong> ${book.author}</p>
+            <p><strong>Publisher:</strong> ${book.publisher}</p>
+            <p class="text-xs font-mono text-slate-500">ISBN-13: ${book.isbn} | Overall Rating: ★ ${book.rating}/5.0</p>
+            <div class="p-3 bg-indigo-50 rounded-xl border border-indigo-200 text-xs text-slate-700">${book.synopsis}</div>
+
+            <!-- Amazon vs Flipkart Store Selector Box -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+              <div class="p-3 rounded-xl border-2 ${amazonBest ? 'border-amber-500 bg-amber-50' : 'border-slate-200 bg-slate-50'}">
+                <div class="flex items-center justify-between text-xs font-black text-slate-900">
+                  <span>🟠 Amazon Store</span>
+                  <span class="text-amber-700">★ ${book.amazonRating}</span>
+                </div>
+                <div class="text-lg font-black text-slate-950 my-1">${formatPrice(book.amazonPrice)}</div>
+                <a href="${urls.amazon}" target="_blank" rel="noopener noreferrer"
+                   class="block text-center bg-gradient-to-r from-amber-500 to-orange-400 text-slate-950 font-black text-xs py-2 rounded-lg border border-slate-900">
+                  Buy on Amazon ↗
+                </a>
+              </div>
+
+              <div class="p-3 rounded-xl border-2 ${!amazonBest ? 'border-blue-500 bg-blue-50' : 'border-slate-200 bg-slate-50'}">
+                <div class="flex items-center justify-between text-xs font-black text-blue-950">
+                  <span>🔵 Flipkart Store</span>
+                  <span class="text-blue-700">★ ${book.flipkartRating}</span>
+                </div>
+                <div class="text-lg font-black text-blue-950 my-1">${formatPrice(book.flipkartPrice)}</div>
+                <a href="${urls.flipkart}" target="_blank" rel="noopener noreferrer"
+                   class="block text-center bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-black text-xs py-2 rounded-lg border border-blue-950">
+                  Buy on Flipkart ↗
+                </a>
+              </div>
+            </div>
+
+            <div class="pt-2 flex items-center justify-between border-t border-slate-200">
+              <span class="text-xs font-bold text-slate-600">Or add to BCS353 Lab Cart:</span>
+              <button onclick="addToCart('${book.id}'); closeBookModal();" class="bg-amber-300 hover:bg-amber-400 text-slate-950 font-extrabold px-4 py-2 rounded-full border-2 border-slate-900 text-xs cursor-pointer">
+                🛒 Add to Lab Cart
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+      const m = document.getElementById('book-detail-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function closeBookModal() {
+      const m = document.getElementById('book-detail-modal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function openReceiptModal(totalUsd) {
+      const orderId = 'UPTTI-' + new Date().getFullYear() + '-' + Math.floor(10000 + Math.random() * 90000);
+      const itemLines = cart.map(c => {
+        const b = BOOKS_DATA.find(x => x.id === c.bookId);
+        return `<li class="flex justify-between text-xs py-1 border-b border-slate-100"><span>${b.title} (x${c.quantity})</span><strong>${formatPrice(b.price * c.quantity)}</strong></li>`;
+      }).join('');
+
+      document.getElementById('receipt-body').innerHTML = `
+        <div class="bg-slate-50 p-3 rounded-xl border border-slate-200 text-xs space-y-1">
+          <p><strong>Invoice No:</strong> ${orderId}</p>
+          <p><strong>Institute:</strong> UTTAR PRADESH TEXTILE TECHNOLOGY INSTITUTE, KANPUR</p>
+          <p><strong>Student / Buyer:</strong> ${loggedInUser || 'Guest Student'}</p>
+        </div>
+        <ul class="my-2">${itemLines}</ul>
+        <p class="text-base font-black text-emerald-700 pt-2 border-t flex justify-between">
+          <span>Net Payable Amount:</span>
+          <span>${formatPrice(totalUsd)}</span>
+        </p>
+      `;
+      const m = document.getElementById('receipt-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function closeReceiptModal() {
+      const m = document.getElementById('receipt-modal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function openGitHubModal() {
+      const m = document.getElementById('github-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function closeGitHubModal() {
+      const m = document.getElementById('github-modal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function copyReadmeToClipboard() {
+      const text = document.getElementById('readme-pre').textContent;
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      showToast('README.md copied to clipboard for GitHub!');
+    }
+
+    function renderAllDynamicSections() {
+      updateHeaderBadges();
+      navigateTo(rightFrameView, rightFrameBranch);
+      renderPage2CatalogueAndCart();
+      renderRegisteredStudentsTable();
+      renderStudyTodos();
+    }
+
+    /* =========================================================================
+       J. INITIALIZATION ON WINDOW LOAD
+       ========================================================================= */
+    window.addEventListener('DOMContentLoaded', () => {
+      applyThemeMode(currentTheme);
+      applySavedLogoAndTitle();
+      initNeuralNodes();
+      animateNeuralCanvas();
+      initPage3DobSelects();
+      switchCseDocTab('vision');
+      syncDepartmentSealClone();
+      renderAllDynamicSections();
+    });
+  </script>
+</body>
+</html>
